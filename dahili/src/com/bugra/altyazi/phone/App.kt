@@ -9,7 +9,10 @@ import java.io.StringWriter
 class App : Application() {
     override fun onCreate() {
         super.onCreate()
-        Thread { OfflineSlang.load(this) }.start()
+        Thread {
+            OfflineSlang.load(this)
+            MissionGuide.load(this)
+        }.start()
         Prefs.init(this)
         OfflineTranslator.checkDownloaded()
         installCrashCatcher()

@@ -84,8 +84,12 @@ object ScreenTextReader {
     /** Akıştan tam kare (kısa iş; okuma arka planda). */
     fun offer(bmp: Bitmap) {
         if (!Prefs.menuBalloons) {
-            if (shown.isNotEmpty()) { synchronized(shown) { shown.clear(); seenCount.clear() }; publish(force = true) }
-            return
+            if (shown.isNotEmpty() || phoneBlocks.isNotEmpty()) {
+                synchronized(shown) { shown.clear(); seenCount.clear() }
+                phoneBlocks = emptyList()
+                publish(force = true)
+            }
+            if (!Prefs.missionGuides) return // görev tarifleri için taramaya devam
         }
         val sc = scope ?: return
         val reader = ocr ?: return
@@ -221,6 +225,8 @@ object ScreenTextReader {
     // ---------------------------------------------------------------- izleme, çeviri, yayın
 
     private fun process(lines: List<LiveLine>) {
+        MissionGuide.onScreenLines(lines)
+        if (!Prefs.menuBalloons) return
         lastLineCount = lines.size
         val blocks = group(lines)
         val now = blocks.associateBy { it.key }

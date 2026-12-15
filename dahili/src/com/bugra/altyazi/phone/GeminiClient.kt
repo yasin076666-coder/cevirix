@@ -25,6 +25,12 @@ object GeminiClient {
         .retryOnConnectionFailure(true)
         .build()
 
+    /** Görev tarifi gibi uzun yanıtlar için (Google araması birkaç saniye sürebilir). */
+    private val slowHttp = http.newBuilder()
+        .readTimeout(25, TimeUnit.SECONDS)
+        .callTimeout(30, TimeUnit.SECONDS)
+        .build()
+
     /** "Düşünme" ayarını desteklemeyen modeller (bir kez hata verince hatırlanır). */
     private val noThinking: MutableSet<String> = Collections.newSetFromMap(ConcurrentHashMap())
 
@@ -57,6 +63,38 @@ Kurallar:
         }
     }
 
+    /**
+     * Genel soru (görev tarifi). [search]: önce Google aramalı dener; anahtar aramaya izin vermezse
+     * (ücretsiz katman, kota) aramasız sorar. Engelleyici çağrı, IO thread'inde kullanın.
+     */
+    fun ask(apiKey: String, model: String, system: String, user: String, search: Boolean, maxTokens: Int = 500): String {
+        val m = model.trim()
+        if (search) {
+            try {
+                return askOnce(apiKey, m, system, user, true, maxTokens)
+            } catch (e: GeminiError) {
+                if (e.code !in 400..499) throw e
+            }
+        }
+        return askOnce(apiKey, m, system, user, false, maxTokens)
+    }
+
+    private fun askOnce(apiKey: String, model: String, system: String, user: String, search: Boolean, maxTokens: Int): String {
+        val generation = JSONObject().put("temperature", 0.3).put("maxOutputTokens", maxTokens)
+        if (!noThinking.contains(model)) thinkingConfigFor(model)?.let { generation.put("thinkingConfig", it) }
+        val body = requestBody(system, user, generation)
+        if (search) body.put("tools", JSONArray().put(JSONObject().put("google_search", JSONObject())))
+        return try {
+            post(apiKey, model, body, slowHttp)
+        } catch (e: GeminiError) {
+            if (e.code == 400 && (e.message ?: "").contains("thinking", ignoreCase = true) && generation.has("thinkingConfig")) {
+                noThinking.add(model)
+                generation.remove("thinkingConfig")
+                post(apiKey, model, body, slowHttp)
+            } else throw e
+        }
+    }
+
     private fun call(
         apiKey: String,
         model: String,
@@ -84,6 +122,10 @@ Kurallar:
             thinkingConfigFor(model)?.let { generation.put("thinkingConfig", it) }
         }
 
+        return post(apiKey, model, requestBody(SYSTEM_PROMPT, userText, generation), http)
+    }
+
+    private fun requestBody(system: String, userText: String, generation: JSONObject): JSONObject {
         val safety = JSONArray()
         listOf(
             "HARM_CATEGORY_HARASSMENT",
@@ -92,10 +134,10 @@ Kurallar:
             "HARM_CATEGORY_DANGEROUS_CONTENT"
         ).forEach { safety.put(JSONObject().put("category", it).put("threshold", "BLOCK_NONE")) }
 
-        val body = JSONObject()
+        return JSONObject()
             .put(
                 "system_instruction",
-                JSONObject().put("parts", JSONArray().put(JSONObject().put("text", SYSTEM_PROMPT)))
+                JSONObject().put("parts", JSONArray().put(JSONObject().put("text", system)))
             )
             .put(
                 "contents",
@@ -107,14 +149,16 @@ Kurallar:
             )
             .put("generationConfig", generation)
             .put("safetySettings", safety)
+    }
 
+    private fun post(apiKey: String, model: String, body: JSONObject, client: OkHttpClient): String {
         val request = Request.Builder()
             .url("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent")
             .header("x-goog-api-key", apiKey.trim())
             .post(body.toString().toRequestBody(JSON))
             .build()
 
-        val (code, raw) = http.newCall(request).execute().use { resp ->
+        val (code, raw) = client.newCall(request).execute().use { resp ->
             resp.code to resp.body?.string().orEmpty()
         }
         if (code !in 200..299) throw GeminiError(code, extractError(raw))

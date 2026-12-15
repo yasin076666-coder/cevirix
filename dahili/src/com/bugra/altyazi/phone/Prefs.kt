@@ -117,6 +117,11 @@ object Prefs {
         get() = sp.getBoolean("menu_balloons", true)
         set(v) = sp.edit().putBoolean("menu_balloons", v).apply()
 
+    /** Görev tarifleri: hedef ipuçları ve görev başlayınca tarif kartı. */
+    var missionGuides: Boolean
+        get() = sp.getBoolean("mission_guides", true)
+        set(v) = sp.edit().putBoolean("mission_guides", v).apply()
+
     var tvShowEn: Boolean
         get() = sp.getBoolean("tv_en", false)
         set(v) = sp.edit().putBoolean("tv_en", v).apply()

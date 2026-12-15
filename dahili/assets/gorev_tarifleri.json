@@ -1,0 +1,649 @@
+{
+ "version": 1,
+ "ends": [
+  "mission passed",
+  "mission failed",
+  "mission complete",
+  "mission accomplished",
+  "wasted",
+  "busted",
+  "mission over"
+ ],
+ "tips": [
+  {
+   "id": "polis",
+   "games": [
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\b(lose|evade|escape|shake) (the |your )?(cops|police|feds|law|wanted level|heat)\\b",
+   "title": "Polisten kurtul",
+   "steps": [
+    "Polislerden uzaklaş; haritada polislerin görüş konilerine girme.",
+    "Tünel, köprü altı, ara sokak ya da çalılıkta saklan; araç değiştirmek de işe yarar.",
+    "Yıldızlar yanıp sönerken görünmeden bekle; sönünce kurtuldun."
+   ]
+  },
+  {
+   "id": "takip",
+   "games": [
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\bfollow (?!up\\b|orders\\b|through\\b|me\\b|the (plan|rules|instructions|money)\\b)(him|her|them|the \\w+|\\w+)\\b",
+   "title": "Takip et",
+   "steps": [
+    "Arada mesafe bırak: çok yaklaşırsan fark edilirsin, çok açılırsan kaybedersin.",
+    "Haritadaki mavi işareti izle; kaybolursa hızlanıp yeniden yaklaş."
+   ]
+  },
+  {
+   "id": "gizli",
+   "games": [
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\b(don'?t|do not) (get |be )?(spotted|seen|detected|noticed)\\b|\\bwithout (being )?(spotted|seen|detected|noticed)\\b|\\b(stay|remain) (hidden|undetected|out of sight|unseen)\\b|\\bsneak (in|into|past|up)\\b|\\bstealthily\\b|\\bstealth (kill|approach|mode)\\b",
+   "title": "Gizli ilerle",
+   "steps": [
+    "Çömel ve yavaş yürü (GTA V'te L3); koşmak ve ateş etmek dikkat çeker.",
+    "Düşmanların baktığı yönü izle, arkalarından yaklaş.",
+    "Gerekirse sessizce indir: arkadan yakın dövüş ya da susturuculu silah."
+   ]
+  },
+  {
+   "id": "arac_yok",
+   "games": [
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\b(destroy|blow up|wreck|take out|disable) (the |that |those |all (the )?)?(\\w+ )?(car|cars|truck|trucks|vehicle|vehicles|van|vans|bike|bikes|boat|boats|chopper|choppers|helicopter|helicopters|plane|planes|jet|jets|convoy|tank)\\b",
+   "title": "Aracı yok et",
+   "steps": [
+    "En hızlısı patlayıcı: yapışkan bomba, el bombası ya da roketatar.",
+    "Yoksa aracın önüne, motora ateş et; alev alınca uzaklaş, patlayacak."
+   ]
+  },
+  {
+   "id": "esya",
+   "games": [
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\b(collect|pick up|retrieve|grab|recover|steal) the (package|packages|bag|bags|briefcase|cargo|drugs|money|cash|crate|crates|case|files|documents|evidence|hard drive|laptop)\\b",
+   "title": "Eşyayı al",
+   "steps": [
+    "Haritadaki işarete git; eşyanın yanında ekrandaki tuş ipucuna bas.",
+    "Aldıktan sonra düşman ya da polis gelebilir; teslim noktasına hızlıca git."
+   ]
+  },
+  {
+   "id": "koru",
+   "games": [
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\b(protect|defend|escort) (him|her|them|the \\w+|\\w+)\\b|\\b(don'?t|do not) let (him|her|them|\\w+) (die|get killed)\\b|\\bkeep (him|her|them|\\w+) alive\\b",
+   "title": "Koru",
+   "steps": [
+    "Korunan kişinin yakınında kal; düşmanları ona ulaşmadan indir.",
+    "Siper al; önce ona ateş edenleri ve yakına gelenleri vur.",
+    "O ölürse görev biter: kendi canın kadar onun canına da bak."
+   ]
+  },
+  {
+   "id": "temizle",
+   "games": [
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\b(kill|eliminate|take out|neutrali[sz]e|clear out|wipe out) (all |the |all the |any )?(remaining )?(enemies|guards|gang members|hostiles|targets|attackers|gunmen|ballas|vagos|bikers|thugs|goons|security|mercenaries|soldiers|agents)\\b",
+   "title": "Düşmanları temizle",
+   "steps": [
+    "Siper al; L2 ile nişan alıp R2 ile ateş et, nişan hedefe kendiliğinden kilitlenir.",
+    "Haritadaki kırmızı noktalar düşmandır; hepsi bitince görev ilerler.",
+    "Canın azalırsa siperde bekle ya da atıştırmalık / zırh kullan."
+   ]
+  },
+  {
+   "id": "keskin",
+   "games": [
+    "gta5",
+    "gta6",
+    "cod",
+    "bf"
+   ],
+   "match": "\\b(snipe|sniping|sniper rifle|use the sniper|take the shot)\\b",
+   "title": "Keskin nişancı",
+   "steps": [
+    "Dürbünle yakınlaş, hedef dururken ateş et; kafaya nişan al.",
+    "İlk atıştan sonra yer değiştir, düşmanlar yerini bulur."
+   ]
+  },
+  {
+   "id": "ucus5",
+   "games": [
+    "gta5"
+   ],
+   "match": "\\b(fly|land|take off in) (the |a )?(plane|helicopter|chopper|jet|heli|cargobob|aircraft)\\b|\\bfly (to|over|under|through)\\b|\\bland (on|at) the (helipad|runway|airfield|roof|rooftop)\\b",
+   "title": "Uçuş (GTA V tuşları)",
+   "steps": [
+    "Helikopter: R2 yüksel, L2 alçal, sol çubuk ilerle/yönlen, L1/R1 kendi etrafında dön.",
+    "Uçak: R2 gaz, L2 yavaşla, sol çubuk burun ve yatış, L1/R1 kuyruk.",
+    "İnişte hızını iyice düşür; uçakta tekerlekleri L3 ile indir."
+   ]
+  },
+  {
+   "id": "ucus",
+   "games": [
+    "gta6"
+   ],
+   "match": "\\b(fly|land|take off in) (the |a )?(plane|helicopter|chopper|jet|heli|aircraft)\\b|\\bfly (to|over|under|through)\\b|\\bland (on|at) the (helipad|runway|airfield|roof|rooftop)\\b",
+   "title": "Uçuş",
+   "steps": [
+    "Gaz tetiğiyle hızlan ya da yüksel, sol çubukla yönlen.",
+    "İnişe yaklaşırken hızını iyice düşür, pisti ya da pisti gösteren işareti hedefle."
+   ]
+  },
+  {
+   "id": "yaris",
+   "games": [
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\b(win|finish|complete) the race\\b|\\brace (to|against|him|her|them)\\b|\\b(reach|get to|pass through) the (next )?checkpoints?\\b|\\bfinish (in )?first\\b",
+   "title": "Yarış",
+   "steps": [
+    "Sarı kontrol noktalarından sırayla geç; ıskalarsan geri dönmen gerekir.",
+    "Virajdan önce fren yap, çıkışta gaza bas; duvara sürtmek seni yavaşlatır."
+   ]
+  },
+  {
+   "id": "isaret",
+   "games": [
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\b(yellow|blue|green|red) (marker|blip|dot|cone|circle|area|corona)\\b",
+   "title": "Harita işaretleri",
+   "steps": [
+    "Sarı: gidilecek yer. Mavi: takip edilecek kişi ya da binilecek araç.",
+    "Yeşil: alınacak eşya ya da araç. Kırmızı: düşman ya da yok edilecek hedef."
+   ]
+  },
+  {
+   "id": "sure",
+   "games": [
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\b(before (the )?time runs out|within the time limit|before the timer|time is running out|beat the clock|you have \\d+ (seconds|minutes))\\b",
+   "title": "Süre sınırı",
+   "steps": [
+    "Ekrandaki sayacı izle; kestirme yolu ve hızlı bir araç seç.",
+    "GPS her zaman en kısa yolu göstermez: gerekirse yoldan çık."
+   ]
+  },
+  {
+   "id": "kovala5",
+   "games": [
+    "gta5"
+   ],
+   "match": "\\b(chase|catch|run down|tackle|go after) (him|her|them|the \\w+|\\w+)\\b",
+   "title": "Kovala (GTA V tuşları)",
+   "steps": [
+    "Koşmak için Çarpı'ya art arda bas; engellerin üstünden Kare ile atla.",
+    "Yaklaşınca yakın dövüşle ya da araçla durdur; öldürmen istenmiyorsa ateş etme."
+   ]
+  },
+  {
+   "id": "kovala",
+   "games": [
+    "gta6"
+   ],
+   "match": "\\b(chase|catch|run down|tackle|go after) (him|her|them|the \\w+|\\w+)\\b",
+   "title": "Kovala",
+   "steps": [
+    "Sürekli koş, kestirmelerden git; yaklaşınca yakın dövüşle durdur.",
+    "Öldürmen istenmiyorsa ateş etme, yoksa görev başarısız olabilir."
+   ]
+  },
+  {
+   "id": "son",
+   "games": [
+    "gta5"
+   ],
+   "match": "\\bkill (trevor|michael)\\b|\\bdeathwish\\b|\\b(something sensible|the time'?s come|the third way)\\b",
+   "title": "Son seçimi",
+   "steps": [
+    "A: Trevor'ı öldür. B: Michael'ı öldür. C: Deathwish, üçü de hayatta kalır.",
+    "C en dolu sondur; sonrasında üç karakterle de oynamaya devam edersin."
+   ]
+  },
+  {
+   "id": "parasut",
+   "games": [
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\b(use|open|deploy|pull) (your |the |a )?(parachute|chute)\\b|\\bparachute (down|in|to|onto)\\b|\\bskydiv(e|ing)\\b|\\bbase jump\\b|\\bjump out of the (plane|helicopter|chopper)\\b",
+   "title": "Paraşüt",
+   "steps": [
+    "Yere çok yaklaşmadan paraşütü aç (ekrandaki tuş); geç kalırsan düşersin.",
+    "Açılınca sol çubukla yönlen, hedefteki halkanın ortasına in."
+   ]
+  },
+  {
+   "id": "siper5",
+   "games": [
+    "gta5"
+   ],
+   "match": "\\btake cover\\b|\\bget (to|into|in) cover\\b|\\bfind cover\\b",
+   "title": "Siper (GTA V tuşları)",
+   "steps": [
+    "Duvar ya da araca yaklaşıp R1'e bas, siper alırsın.",
+    "Siperdeyken L2 ile nişan alıp çık, R2 ile ateş et; L2'yi bırakınca geri saklanırsın."
+   ]
+  },
+  {
+   "id": "arac_cal",
+   "games": [
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\b(steal|jack|hijack|boost) (a|the|that|any) (\\w+ )?(car|vehicle|truck|van|bike|ride)\\b",
+   "title": "Araç çal",
+   "steps": [
+    "Araca yaklaşıp binme tuşuna bas (GTA V: Üçgen); doluysa sürücü dışarı atılır.",
+    "Polis görürse aranırsın: kimse bakmıyorken çal."
+   ]
+  },
+  {
+   "id": "bomba_kur",
+   "games": [
+    "cod",
+    "bf"
+   ],
+   "match": "\\b(plant|arm) (the )?(bomb|charge|charges|c4|explosives?|m-?com)\\b|\\bplant (at|on) [a-g]\\b",
+   "title": "Bomba kur",
+   "steps": [
+    "Hedef noktada etkileşim tuşunu (PS: Kare) çubuk dolana kadar basılı tut.",
+    "Kurarken takım seni korusun; kurulduktan sonra bombanın çevresini savun."
+   ]
+  },
+  {
+   "id": "bomba_imha",
+   "games": [
+    "cod",
+    "bf"
+   ],
+   "match": "\\b(defuse|disarm) (the )?(bomb|charge|charges|c4|explosives?|m-?com)\\b",
+   "title": "Bomba imha",
+   "steps": [
+    "Önce bombanın çevresini temizle, sonra Kare'yi basılı tutarak imha et.",
+    "Yarıda kesilirsen ilerleme sıfırlanabilir; arkadaşın seni korusun."
+   ]
+  },
+  {
+   "id": "nokta_al",
+   "games": [
+    "cod",
+    "bf"
+   ],
+   "match": "\\b(capture|secure|take|seize) (the )?(point|objective|zone|sector|hardpoint|[a-g])\\b",
+   "title": "Noktayı ele geçir",
+   "steps": [
+    "Noktanın sınırları içinde kal; içeride ne kadar çok arkadaşın varsa o kadar hızlı.",
+    "İçeride düşman da varsa nokta çekişmeli olur: önce onları temizle."
+   ]
+  },
+  {
+   "id": "nokta_savun",
+   "games": [
+    "cod",
+    "bf"
+   ],
+   "match": "\\b(defend|hold) (the )?(point|objective|position|line|area|zone|sector|[a-g])\\b",
+   "title": "Savun",
+   "steps": [
+    "Noktaya gelen yolları gören bir siper seç; tek yerde çakılı kalma, yer değiştir.",
+    "Düşman noktaya girince çekişmeli olur: içeri girip onları temizle."
+   ]
+  },
+  {
+   "id": "rehine",
+   "games": [
+    "cod",
+    "bf",
+    "gta5",
+    "gta6"
+   ],
+   "match": "\\b(rescue|extract|save|free) the (hostage|hostages|vip|pilot|prisoner|prisoners|captives?)\\b",
+   "title": "Rehine kurtar",
+   "steps": [
+    "Rehinenin yanındaki düşmanları önce indir; rehineye isabet ettirme.",
+    "Rehineyi alınca tahliye noktasına götür, yolda onu koru."
+   ]
+  },
+  {
+   "id": "tahliye",
+   "games": [
+    "cod",
+    "bf"
+   ],
+   "match": "\\b(get to|reach|head to|move to|go to) (the )?(exfil|extraction( point| zone)?|evac( point)?|lz|landing zone|chopper|helicopter|heli|boat)\\b|\\bexfil now\\b",
+   "title": "Tahliye",
+   "steps": [
+    "Tahliye noktası haritada işaretli; süre dolmadan oraya ulaş.",
+    "Araç gelince hemen bin; kalan düşmanlarla oyalanma."
+   ]
+  },
+  {
+   "id": "hava",
+   "games": [
+    "cod",
+    "bf"
+   ],
+   "match": "\\b(shoot down|take down|destroy|bring down) (the |that |enemy |all (the )?)?(chopper|choppers|helicopter|helicopters|heli|gunship|jet|jets|plane|planes|aircraft|uav|drone|drones)\\b",
+   "title": "Hava aracını düşür",
+   "steps": [
+    "Kilitlenen fırlatıcı en iyisi: L2 ile nişan al, kilitlenince R2.",
+    "Fırlatıcın yoksa makineliyle uzun süre ateş et ya da sipere geç."
+   ]
+  },
+  {
+   "id": "isaretle",
+   "games": [
+    "cod",
+    "bf"
+   ],
+   "match": "\\b(mark|paint|laze|lase|designate|spot) (the |all |enemy )?(target|targets|enemies|enemy)\\b|\\bcall in (an? )?(airstrike|air strike|mortar|artillery|strike)\\b",
+   "title": "Hedef işaretle",
+   "steps": [
+    "Dürbün ya da lazerle hedefe nişan alıp işaretle; vuruş gelmeden uzaklaş.",
+    "Saldırıyı kendine ve arkadaşlarına yakın bir yere çağırma."
+   ]
+  },
+  {
+   "id": "kapi",
+   "games": [
+    "cod",
+    "bf"
+   ],
+   "match": "\\b(breach|kick open|blow) (the )?(door|wall|room)\\b|\\bbreach and clear\\b",
+   "title": "Kapı baskını",
+   "steps": [
+    "Kapının yanında dur, patlayıcıyı yerleştir ya da tekmele.",
+    "Girince önce köşeleri kontrol et; rehinelere ve sivillere ateş etme."
+   ]
+  },
+  {
+   "id": "gaz",
+   "games": [
+    "cod"
+   ],
+   "match": "\\b(gas|circle|storm) is (closing|coming|moving)\\b|\\bget (in|into|inside) the (circle|safe zone|zone)\\b|\\bout of the gas\\b",
+   "title": "Gaz çemberi",
+   "steps": [
+    "Haritadaki güvenli çemberin içine doğru ilerle; gazda canın hızla azalır.",
+    "Gaz maskesi varsa biraz daha dayanırsın ama oyalanma."
+   ]
+  },
+  {
+   "id": "gulag",
+   "games": [
+    "cod"
+   ],
+   "match": "\\bgulag\\b",
+   "title": "Gulag",
+   "steps": [
+    "Rakibini bire birde yen; kazanırsan yeniden oyuna atlarsın.",
+    "Süre bitmek üzereyse ortadaki bayrağı ele geçir."
+   ]
+  }
+ ],
+ "missions": {
+  "gta5": [
+   {
+    "title": "Prologue",
+    "steps": [
+     "Rehinelere nişan alıp bekle; kasa kapısı patlayınca içeri gir.",
+     "Arka yoldan çık; karda siper alarak polislere ateş et.",
+     "Kaçış arabasına binip işaretli noktaya git."
+    ]
+   },
+   {
+    "title": "Franklin and Lamar",
+    "steps": []
+   },
+   {
+    "title": "Repossession",
+    "steps": []
+   },
+   {
+    "title": "Complications",
+    "steps": []
+   },
+   {
+    "title": "Father/Son",
+    "steps": []
+   },
+   {
+    "title": "Marriage Counseling",
+    "steps": []
+   },
+   {
+    "title": "Daddy's Little Girl",
+    "steps": []
+   },
+   {
+    "title": "Friend Request",
+    "steps": []
+   },
+   {
+    "title": "Casing the Jewel Store",
+    "steps": []
+   },
+   {
+    "title": "Carbine Rifles",
+    "steps": []
+   },
+   {
+    "title": "Bugstars Equipment",
+    "steps": []
+   },
+   {
+    "title": "The Jewel Store Job",
+    "steps": [
+     "Planda seçtiğin yöntemle mağazaya gir; vitrinleri silahla kırıp mücevherleri topla.",
+     "Süre dolmadan bütün vitrinleri boşalt, sonra dışarı çık.",
+     "Franklin'le motora binip kanala in, polisleri atlat ve buluşma noktasına git."
+    ]
+   },
+   {
+    "title": "The Long Stretch",
+    "steps": []
+   },
+   {
+    "title": "Mr. Philips",
+    "steps": []
+   },
+   {
+    "title": "Trevor Philips Industries",
+    "steps": []
+   },
+   {
+    "title": "Nervous Ron",
+    "steps": []
+   },
+   {
+    "title": "Crystal Maze",
+    "steps": []
+   },
+   {
+    "title": "Friends Reunited",
+    "steps": []
+   },
+   {
+    "title": "Fame or Shame",
+    "steps": []
+   },
+   {
+    "title": "Dead Man Walking",
+    "steps": []
+   },
+   {
+    "title": "Three's Company",
+    "steps": []
+   },
+   {
+    "title": "By the Book",
+    "steps": []
+   },
+   {
+    "title": "Hood Safari",
+    "steps": []
+   },
+   {
+    "title": "Scouting the Port",
+    "steps": []
+   },
+   {
+    "title": "Merryweather Heist",
+    "steps": []
+   },
+   {
+    "title": "Blitz Play",
+    "steps": []
+   },
+   {
+    "title": "Boiler Suits",
+    "steps": []
+   },
+   {
+    "title": "Getaway Vehicle",
+    "steps": []
+   },
+   {
+    "title": "Did Somebody Say Yoga?",
+    "steps": []
+   },
+   {
+    "title": "I Fought the Law...",
+    "steps": []
+   },
+   {
+    "title": "Eye in the Sky",
+    "steps": []
+   },
+   {
+    "title": "Deep Inside",
+    "steps": []
+   },
+   {
+    "title": "Mr. Richards",
+    "steps": []
+   },
+   {
+    "title": "Caida Libre",
+    "steps": []
+   },
+   {
+    "title": "Pack Man",
+    "steps": []
+   },
+   {
+    "title": "Monkey Business",
+    "steps": []
+   },
+   {
+    "title": "Hang Ten",
+    "steps": []
+   },
+   {
+    "title": "Surveying the Score",
+    "steps": []
+   },
+   {
+    "title": "Bury the Hatchet",
+    "steps": []
+   },
+   {
+    "title": "Fresh Meat",
+    "steps": []
+   },
+   {
+    "title": "The Ballad of Rocco",
+    "steps": []
+   },
+   {
+    "title": "Cleaning out the Bureau",
+    "steps": []
+   },
+   {
+    "title": "Architect's Plans",
+    "steps": []
+   },
+   {
+    "title": "The Bureau Raid",
+    "steps": []
+   },
+   {
+    "title": "Lamar Down",
+    "steps": []
+   },
+   {
+    "title": "Meltdown",
+    "steps": []
+   },
+   {
+    "title": "The Wrap Up",
+    "steps": []
+   },
+   {
+    "title": "Paleto Score Setup",
+    "steps": []
+   },
+   {
+    "title": "Military Hardware",
+    "steps": []
+   },
+   {
+    "title": "The Paleto Score",
+    "steps": []
+   },
+   {
+    "title": "Legal Trouble",
+    "steps": []
+   },
+   {
+    "title": "Reuniting the Family",
+    "steps": []
+   },
+   {
+    "title": "Sidetracked",
+    "steps": []
+   },
+   {
+    "title": "Planning the Big Score",
+    "steps": []
+   },
+   {
+    "title": "The Big One",
+    "steps": []
+   },
+   {
+    "title": "Something Sensible",
+    "steps": []
+   },
+   {
+    "title": "The Time's Come",
+    "steps": []
+   },
+   {
+    "title": "The Third Way",
+    "steps": []
+   }
+  ]
+ }
+}

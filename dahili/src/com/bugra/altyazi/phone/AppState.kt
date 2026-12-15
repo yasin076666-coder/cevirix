@@ -34,6 +34,9 @@ object AppState {
     /** TV'ye giden oyun içi telefon / harita kartı öğeleri (ana ekrandaki pencerede de çizilir). */
     val screenItems = MutableStateFlow<List<Map<String, Any?>>>(emptyList())
 
+    /** Şu an ekranda olması gereken Türkçe altyazı (silinince boş); tam ekran oyunda telefonda da çizilir. */
+    val subtitle = MutableStateFlow("")
+
     /** GTA 6 okuyucusunun durumu (teşhis). */
     val gtaStatus = MutableStateFlow("")
 

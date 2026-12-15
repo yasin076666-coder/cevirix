@@ -17,6 +17,11 @@ import android.view.SurfaceView
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import kotlin.math.max
 import kotlin.math.min
 
@@ -59,6 +64,7 @@ class StreamCapture(private val activity: Activity, private val surfaceView: Sur
     @Volatile private var copyOk = 0L
     @Volatile private var copyFail = 0L
     @Volatile private var lastErr = 0
+    private val overlayScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var hud: TextView? = null
     private var hudImage: android.widget.ImageView? = null
     private var shownPreview: Bitmap? = null
@@ -107,6 +113,7 @@ class StreamCapture(private val activity: Activity, private val surfaceView: Sur
         com.bugra.altyazi.phone.gta.GtaBridge.start(activity.applicationContext)
         ScreenTextReader.start()
         PsAudio.apply()
+        addOverlay()
         addHud()
         BgService.onStopRequested = { ui.post { try { activity.finish() } catch (e: Exception) { } } }
         // Arka plan için görünmez yüzeyi önceden hazırla
@@ -161,6 +168,9 @@ class StreamCapture(private val activity: Activity, private val surfaceView: Sur
         com.bugra.altyazi.phone.gta.GtaBridge.stop()
         CevirixEngine.sendScreenClear()
         ScreenTextReader.stop()
+        MissionGuide.clear()
+        overlayScope.cancel()
+        AppState.subtitle.value = ""
         App.markPs5Closed(activity)
         AppState.streaming.value = false
         AppState.liveFrame.value = null
@@ -301,6 +311,83 @@ class StreamCapture(private val activity: Activity, private val surfaceView: Sur
         val fail = copyFail
         val err = lastErr
         AppState.update { it.copy(copyOk = ok, copyFail = fail, copyErr = err) }
+    }
+
+    // ---------------------------------------------------------------- telefonda Türkçe katman (tam ekran)
+
+    /** Oyunun üstüne dokunulmaz katman: Türkçe altyazı ve ekran balonları (görev tarifi dahil), TV'deki gibi. */
+    private fun addOverlay() {
+        ui.post {
+            try {
+                val root = FrameLayout(activity).apply {
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+                }
+                val frame = FrameLayout(activity)
+                val items = FrameLayout(activity)
+                val sub = TextView(activity).apply {
+                    setTextColor(Color.WHITE)
+                    gravity = Gravity.CENTER
+                    visibility = View.GONE
+                }
+                frame.addView(items, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+                frame.addView(
+                    sub,
+                    FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                        Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+                    )
+                )
+                root.addView(frame, FrameLayout.LayoutParams(0, 0))
+                activity.addContentView(root, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+                // Katman video yüzeyiyle aynı yerde ve boyda dursun (kenarlarda siyah boşluk olabilir): balonlar yazının yanına düşer
+                root.viewTreeObserver.addOnGlobalLayoutListener { fitToVideo(root, frame) }
+                overlayScope.launch { AppState.screenItems.collect { ScreenLayer.render(items, it, 80f) } }
+                overlayScope.launch { AppState.subtitle.collect { showSubtitle(sub, frame, it) } }
+            } catch (e: Exception) { }
+        }
+    }
+
+    private fun fitToVideo(root: View, frame: View) {
+        val w = surfaceView.width
+        val h = surfaceView.height
+        if (w <= 0 || h <= 0) return
+        val a = IntArray(2)
+        val b = IntArray(2)
+        surfaceView.getLocationInWindow(a)
+        root.getLocationInWindow(b)
+        val lp = frame.layoutParams as FrameLayout.LayoutParams
+        val x = a[0] - b[0]
+        val y = a[1] - b[1]
+        if (lp.width == w && lp.height == h && lp.leftMargin == x && lp.topMargin == y) return
+        lp.width = w
+        lp.height = h
+        lp.leftMargin = x
+        lp.topMargin = y
+        frame.layoutParams = lp
+    }
+
+    /** TV ayarlarıyla (yazı boyu, alttan uzaklık, zemin koyuluğu) videonun boyuna göre. */
+    private fun showSubtitle(sub: TextView, frame: View, tr: String) {
+        val h = frame.height.takeIf { it > 0 } ?: surfaceView.height
+        val w = frame.width.takeIf { it > 0 } ?: surfaceView.width
+        if (tr.isBlank() || h <= 0) {
+            sub.visibility = View.GONE
+            return
+        }
+        val size = Prefs.tvFontSize * h / 540f // TV ~540 dp yükseklikte kabul edilir (önizlemedeki gibi)
+        sub.text = tr
+        sub.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
+        sub.maxWidth = (w * 0.9f).toInt()
+        val pad = (size * 0.3f).toInt()
+        sub.setPadding(pad, pad / 3, pad, pad / 3)
+        sub.background = android.graphics.drawable.GradientDrawable().apply {
+            cornerRadius = size * 0.25f
+            setColor(Color.argb(Prefs.tvBgAlpha.coerceIn(0, 255), 0, 0, 0))
+        }
+        val lp = sub.layoutParams as FrameLayout.LayoutParams
+        lp.bottomMargin = (Prefs.tvYOffset * h / 1080f).toInt().coerceIn(0, (h * 0.8f).toInt())
+        sub.layoutParams = lp
+        sub.visibility = View.VISIBLE
     }
 
     // ---------------------------------------------------------------- canlı teşhis satırı

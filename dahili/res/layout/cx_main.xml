@@ -756,6 +756,57 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="GTA 6: telefon mesajları ve harita kartı" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/guideSwitch"
+                            style="@style/CxAnahtar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Görev tarifleri (ayrı balon)" />
+
+                        <TextView
+                            style="@style/CxAciklama"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Hedef yazısı çıkınca (polisten kurtul, bombayı kur, noktayı ele geçir…) kısa tarif ayrı balonda görünür. GTA V'te görev başlayınca görevin tarifi gelir. Çevrimdışı listede olmayan görevler Gemini'ye sorulur." />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="Görev adı (ör. The Jewel Store Job)"
+                            app:boxCornerRadiusBottomEnd="14dp"
+                            app:boxCornerRadiusBottomStart="14dp"
+                            app:boxCornerRadiusTopEnd="14dp"
+                            app:boxCornerRadiusTopStart="14dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/guideInput"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:imeOptions="actionSearch"
+                                android:inputType="text"
+                                android:maxLines="1" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/guideBtn"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginTop="8dp"
+                            android:text="Görev tarifi ara"
+                            app:cornerRadius="16dp" />
+
+                        <TextView
+                            android:id="@+id/guideResult"
+                            style="@style/CxAciklama"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:textIsSelectable="true"
+                            android:visibility="gone" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

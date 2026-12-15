@@ -745,6 +745,7 @@ class CevirixActivity : AppCompatActivity() {
             val p = GameProfile.of(chip.tag as? String)
             if (p.id == Prefs.game) return@setOnCheckedStateChangeListener
             Prefs.game = p.id
+            MissionGuide.clear()
             Prefs.roiTop = p.roiTop
             Prefs.roiBottom = p.roiBottom
             runCatching { findViewById<RangeSlider>(R.id.roiSlider).values = listOf(p.roiTop.toFloat(), p.roiBottom.toFloat()) }
@@ -770,6 +771,38 @@ class CevirixActivity : AppCompatActivity() {
                 com.bugra.altyazi.phone.gta.GtaBridge.stop()
                 CevirixEngine.sendScreenClear()
             }
+        }
+
+        val guide = findViewById<MaterialSwitch>(R.id.guideSwitch)
+        guide.isChecked = Prefs.missionGuides
+        guide.setOnCheckedChangeListener { _, checked ->
+            Prefs.missionGuides = checked
+            if (!checked) MissionGuide.clear()
+        }
+        val input = findViewById<TextInputEditText>(R.id.guideInput)
+        val btn = findViewById<MaterialButton>(R.id.guideBtn)
+        val result = findViewById<TextView>(R.id.guideResult)
+        fun search() {
+            val q = input.text?.toString().orEmpty()
+            result.visibility = View.VISIBLE
+            result.text = "Aranıyor…"
+            btn.isEnabled = false
+            (getSystemService(INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager)
+                ?.hideSoftInputFromWindow(input.windowToken, 0)
+            lifecycleScope.launch {
+                try {
+                    result.text = MissionGuide.search(q)
+                } finally {
+                    btn.isEnabled = true
+                }
+            }
+        }
+        btn.setOnClickListener { search() }
+        input.setOnEditorActionListener { _, action, _ ->
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) {
+                search()
+                true
+            } else false
         }
     }
 
@@ -821,43 +854,7 @@ class CevirixActivity : AppCompatActivity() {
     /** Oyun içi telefon / harita kartı öğelerini canlı pencerede TV'deki gibi çizer. */
     private fun renderScreenItems(items: List<Map<String, Any?>>) {
         val layer = findViewById<android.widget.FrameLayout>(R.id.liveScreenLayer) ?: return
-        layer.removeAllViews()
-        if (items.isEmpty()) return
-        layer.post {
-            val w = layer.width
-            val h = layer.height
-            if (w <= 0 || h <= 0) return@post
-            fun d(m: Map<*, *>?, k: String) = (m?.get(k) as? Number)?.toDouble() ?: 0.0
-            fun color(v: Any?, fb: Int) = try { (v as? String)?.takeIf { it.isNotBlank() }?.let { android.graphics.Color.parseColor(it) } ?: fb } catch (e: Exception) { fb }
-            for (it in items) {
-                val b = it["box"] as? Map<*, *> ?: continue
-                val l = (d(b, "left") * w).toInt()
-                val t = (d(b, "top") * h).toInt()
-                val r = (d(b, "right") * w).toInt()
-                val bt = (d(b, "bottom") * h).toInt()
-                if (r - l < 2 || bt - t < 2) continue
-                val card = it["card"] == true
-                val plain = it["plain"] == true
-                val fill = color(it["fill"], if (card) android.graphics.Color.parseColor("#1B1B22") else android.graphics.Color.BLACK)
-                val ink = color(it["ink"], android.graphics.Color.WHITE)
-                val alpha = ((it["alpha"] as? Number)?.toDouble() ?: if (card) 1.0 else 0.85).coerceIn(0.0, 1.0)
-                val line = (it["line"] as? Number)?.toDouble() ?: 0.03
-                val v = TextView(this).apply {
-                    text = (it["text"] as? String).orEmpty().replace("⟦", "").replace("⟧", "")
-                    setTextColor(ink)
-                    setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, (line * h * 0.78).toFloat().coerceIn(6f, 40f))
-                    setPadding(3, 1, 3, 1)
-                    if (!plain) background = android.graphics.drawable.GradientDrawable().apply {
-                        cornerRadius = 6f
-                        setColor(android.graphics.Color.argb((alpha * 255).toInt(), android.graphics.Color.red(fill), android.graphics.Color.green(fill), android.graphics.Color.blue(fill)))
-                    }
-                }
-                val lp = android.widget.FrameLayout.LayoutParams(r - l, bt - t)
-                lp.leftMargin = l
-                lp.topMargin = t
-                layer.addView(v, lp)
-            }
-        }
+        ScreenLayer.render(layer, items, 40f)
     }
 
     private fun renderLive(bmp: android.graphics.Bitmap?) {

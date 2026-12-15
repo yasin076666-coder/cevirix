@@ -88,6 +88,7 @@ object CevirixEngine {
         val seq = reqSeq.incrementAndGet()
         val t0 = SystemClock.elapsedRealtime()
         scope.launch {
+            MissionGuide.onSubtitle(en)
             translator.cached(en)?.let {
                 emit(seq, en, it, "Önbellek", final = true, t0 = t0)
                 return@launch
@@ -133,6 +134,7 @@ object CevirixEngine {
         }
         server?.sendSubtitle(tr, en, seq)
         NinoBridge.show(seq, tr, en)
+        AppState.subtitle.value = tr
         if (final) HistoryStore.add(en, tr, engine)
         if (final && Prefs.dubbing) speaker?.speak(tr)
         val ms = SystemClock.elapsedRealtime() - t0
@@ -157,12 +159,14 @@ object CevirixEngine {
         if (clear) {
             server?.sendClear()
             NinoBridge.clear(seq)
+            AppState.subtitle.value = ""
         }
     }
 
     fun sendClear() {
         server?.sendClear()
         NinoBridge.clear()
+        AppState.subtitle.value = ""
     }
 
     fun sendTest(): Boolean {
@@ -172,6 +176,7 @@ object CevirixEngine {
         val seq = reqSeq.incrementAndGet()
         s.sendSubtitle(tr, en, seq)
         NinoBridge.show(seq, tr, en)
+        AppState.subtitle.value = tr
         if (Prefs.dubbing) speaker?.speak(tr)
         AppState.update { it.copy(lastEn = en, lastTr = tr, engine = "Test") }
         return true
@@ -207,6 +212,7 @@ object CevirixEngine {
     // Ekran örtüleri birden çok kaynaktan gelir (GTA telefon/harita, menü balonları); TV'ye tek liste gider.
     private val screenSources = java.util.concurrent.ConcurrentHashMap<String, List<Map<String, Any?>>>()
 
+    @Synchronized // kaynaklar farklı thread'lerden yazar; eski liste yenisinin üstüne gönderilmesin
     fun setScreen(source: String, items: List<Map<String, Any?>>, durationMs: Int = 120_000) {
         if (items.isEmpty()) {
             if (screenSources.remove(source) == null) return
