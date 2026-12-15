@@ -14,12 +14,17 @@ enum class GameProfile(
     val gtaPhone: Boolean,
     /** Menü/görev balonlarında okunmayacak sabit arayüz köşeleri (sol, üst, sağ, alt; 0–1). */
     val hudZones: List<FloatArray>,
+    /** İnternetsiz sözlükte kullanılacak üslup (sokak_sozlugu.json "styles"); boş: yalnız genel kurallar. */
+    val style: String,
+    /** Görev tarifi balonunun yeri: sol, üst, sağ, en alt (0–1); oyunun arayüzüyle çakışmayan boş bölge. */
+    val guideBox: FloatArray,
 ) {
     GTA6(
         "gta6", "GTA 6", 72, 96,
         "Oyun: GTA 6 (Vice City, Leonida; Lucia ve Jason). Doğal Türk sokak dili, yerinde küfür.",
         Glossary.DEFAULT, true,
         listOf(floatArrayOf(0f, 0.70f, 0.24f, 1f), floatArrayOf(0.72f, 0.84f, 1f, 1f), floatArrayOf(0.78f, 0f, 1f, 0.12f)),
+        "sokak", floatArrayOf(0.015f, 0.20f, 0.31f, 0.66f),
     ),
     GTA5(
         "gta5", "GTA V", 74, 96,
@@ -55,6 +60,7 @@ Families
 Vagos
 Lost MC""", false,
         listOf(floatArrayOf(0f, 0.70f, 0.24f, 1f), floatArrayOf(0.72f, 0.84f, 1f, 1f), floatArrayOf(0.80f, 0f, 1f, 0.14f)),
+        "sokak", floatArrayOf(0.015f, 0.22f, 0.31f, 0.66f),
     ),
     COD(
         "cod", "Call of Duty", 70, 93,
@@ -88,6 +94,7 @@ Woods
 Hudson
 Adler""", false,
         listOf(floatArrayOf(0f, 0f, 0.22f, 0.30f), floatArrayOf(0.74f, 0.82f, 1f, 1f), floatArrayOf(0.80f, 0f, 1f, 0.12f)),
+        "asker", floatArrayOf(0.69f, 0.16f, 0.985f, 0.78f),
     ),
     BATTLEFIELD(
         "bf", "Battlefield", 70, 93,
@@ -109,12 +116,14 @@ Portal
 Hazard Zone
 Squad""", false,
         listOf(floatArrayOf(0f, 0f, 0.22f, 0.30f), floatArrayOf(0.74f, 0.82f, 1f, 1f)),
+        "asker", floatArrayOf(0.69f, 0.16f, 0.985f, 0.78f),
     ),
     OTHER(
         "other", "Diğer", 72, 96,
         "Oyun: bir video oyunu. Karakterin konuşma tarzına uygun, doğal ve akıcı Türkçe.",
         "", false,
         emptyList(),
+        "", floatArrayOf(0.69f, 0.16f, 0.985f, 0.78f),
     );
 
     companion object {

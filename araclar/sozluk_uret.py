@@ -22,6 +22,8 @@ sys.path.insert(0, os.path.join(KOK, "pc"))
 from tr import Ad, Fiil, buyuk, soru, u2, u4  # noqa: E402
 from cevirix.sozluk import Sozluk  # noqa: E402
 import elle  # noqa: E402
+import elle_ek  # noqa: E402
+import uslup  # noqa: E402
 
 DOSYA = os.path.join(KOK, "dahili", "assets", "sokak_sozlugu.json")
 
@@ -129,6 +131,46 @@ FIILLER = [
     ("cover me", "beni koru"), ("help me", "bana yardım et"), ("call me", "beni ara"),
     ("trust me", "bana güven"), ("follow me", "beni takip et"), ("listen to me", "beni dinle"),
     ("look at me", "bana bak"), ("talk to me", "benimle konuş"), ("come with me", "benimle gel"),
+    # asker
+    ("breach the door", "kapıyı patlat"), ("clear the room", "odayı temizle"), ("clear the building", "binayı temizle"),
+    ("clear the area", "bölgeyi temizle"), ("secure the area", "bölgeyi güvenceye al"),
+    ("secure the perimeter", "çevreyi güvenceye al"), ("secure the package", "paketi güvenceye al"),
+    ("plant the charges", "patlayıcıları yerleştir"), ("set the charges", "patlayıcıları kur"),
+    ("call in air support", "hava desteği iste"), ("call in the strike", "saldırıyı iste"), ("mark the target", "hedefi işaretle"),
+    ("paint the target", "hedefi lazerle işaretle"), ("hold the line", "hattı tut"), ("hold the bridge", "köprüyü tut"),
+    ("defend the objective", "hedefi savun"), ("capture the objective", "hedefi ele geçir"),
+    ("get to the extraction point", "tahliye noktasına git"), ("get to the LZ", "iniş bölgesine git"),
+    ("disarm the bomb", "bombayı etkisiz hale getir"), ("defuse the bomb", "bombayı imha et"),
+    ("shoot down the chopper", "helikopteri düşür"), ("shoot down that chopper", "o helikopteri düşür"),
+    ("take out the sniper", "keskin nişancıyı indir"), ("take out the tank", "tankı yok et"),
+    ("destroy the tank", "tankı yok et"), ("take out the turret", "tareti yok et"), ("take out the machine gun", "makineliyi sustur"),
+    ("regroup", "toplan"), ("hold fire", "ateşi kes"), ("cease fire", "ateşi kes"), ("check your corners", "köşeleri kontrol et"),
+    ("watch the windows", "pencereleri gözle"), ("watch your step", "adımına dikkat et"), ("stay low", "eğilerek ilerle"),
+    ("stay down", "yerde kal"), ("get down", "yere yat"), ("keep moving", "hareket etmeye devam et"),
+    ("keep firing", "ateş etmeye devam et"), ("return fire", "karşılık ver"), ("suppress them", "onları sindir"),
+    ("flank left", "soldan dolaş"), ("flank right", "sağdan dolaş"), ("use the smoke", "dumanı kullan"),
+    ("throw a smoke", "sis bombası at"), ("throw a flashbang", "sersemletici at"), ("throw a grenade", "bomba at"),
+    ("get on the gun", "silahın başına geç"), ("man the turret", "taretin başına geç"), ("get the wounded out", "yaralıları çıkar"),
+    ("carry him", "onu taşı"), ("drag him to cover", "onu sipere sürükle"), ("patch him up", "yarasını sar"),
+    ("revive him", "onu canlandır"), ("revive her", "onu canlandır"), ("check the bodies", "cesetleri kontrol et"),
+    ("collect the intel", "istihbaratı topla"), ("grab the intel", "istihbaratı al"), ("upload the data", "verileri yükle"),
+    ("hack the terminal", "terminali hackle"), ("cut the fence", "çiti kes"), ("rappel down", "iple aşağı in"),
+    ("parachute down", "paraşütle in"), ("jump out", "aşağı atla"), ("board the chopper", "helikoptere bin"),
+    # sokak
+    ("roll out", "yola çık"), ("lose the heat", "peşindekileri ek"), ("hotwire the car", "arabayı düz kontak çalıştır"),
+    ("hotwire it", "düz kontak çalıştır"), ("stash the money", "parayı zulaya koy"), ("stash the gun", "silahı zulaya koy"),
+    ("move the product", "malı dağıt"), ("cut the product", "malı kes"), ("collect the debt", "borcu tahsil et"),
+    ("collect the money", "parayı topla"), ("make the drop", "teslimatı yap"), ("make the deal", "anlaşmayı yap"),
+    ("case the place", "mekânı keşfet", "keşfed"), ("scope it out", "ortalığı kolla"), ("watch the cameras", "kameraları gözle"),
+    ("take the shot", "atışı yap"), ("pay up", "borcu öde"), ("clean up this mess", "bu pisliği temizle"),
+    ("clean this up", "burayı temizle"), ("wipe the prints", "parmak izlerini sil"), ("burn the car", "arabayı yak"),
+    ("dump the car", "arabayı bir yere bırak"), ("change cars", "araba değiştir"), ("switch cars", "araba değiştir"),
+    ("hit the store", "dükkanı soy"), ("hit the bank", "bankayı soy"), ("hit the truck", "kamyonu soy"),
+    ("get the bags", "çantaları al"), ("fill the bags", "çantaları doldur"), ("grab the cash", "nakiti kap"),
+    ("open the vault", "kasa dairesini aç"), ("drill the vault", "kasa dairesini del"), ("blow the vault", "kasa dairesini patlat"),
+    ("keep them on the ground", "onları yerde tut"), ("watch the hostages", "rehineleri gözle"), ("cut the alarm", "alarmı kes"),
+    ("kill the lights", "ışıkları söndür"), ("lose the mask", "maskeyi çıkar"), ("put the mask on", "maskeyi tak"),
+    ("put your mask on", "maskeni tak"), ("ditch the masks", "maskeleri at"), ("lay down", "yere yat"),
 ]
 # "me" içeren öbekler yalnız "sen" öznesi olan kalıplarda kullanılır
 def _benli(en):
@@ -518,6 +560,117 @@ def tus_tr(t):
 
 
 # =====================================================================================
+# ASKERÎ: HEDEF NOKTALARI, TİM ÇAĞRI ADLARI, SERİ ÖDÜLLERİ
+# =====================================================================================
+HARFLER = "ABCDEFG"
+NOKTA_KALIPLARI = [  # {L}: A–G
+    (["Capture {L}", "Take {L}", "Capture point {L}", "Capture objective {L}", "Take point {L}"], "{L} noktasını ele geçir!"),
+    (["Defend {L}", "Defend point {L}", "Hold {L}", "Hold point {L}", "Defend objective {L}"], "{L} noktasını savun!"),
+    (["{L} is under attack", "Point {L} is under attack", "Objective {L} is under attack"], "{L} noktası saldırı altında!"),
+    (["We're losing {L}", "We are losing {L}", "Losing {L}"], "{L} noktasını kaybediyoruz!"),
+    (["We lost {L}", "{L} lost", "Point {L} lost", "We've lost {L}"], "{L} noktasını kaybettik!"),
+    (["{L} captured", "{L} secured", "Point {L} captured", "We have {L}", "We've captured {L}", "We took {L}",
+      "Objective {L} captured", "Objective {L} secured"], "{L} noktası bizde!"),
+    (["Enemy is capturing {L}", "Enemy capturing {L}", "Enemies are taking {L}", "They're taking {L}"],
+     "Düşman {L} noktasını alıyor!"),
+    (["Enemy captured {L}", "The enemy has captured {L}", "They took {L}", "Enemy has {L}"], "Düşman {L} noktasını aldı!"),
+    (["Push to {L}", "Move to {L}", "Go to {L}", "Head to {L}", "Attack {L}"], "{L} noktasına ilerle!"),
+    (["Push {L}", "Everyone push {L}", "Everyone to {L}"], "Herkes {L} noktasına!"),
+    (["Contesting {L}", "{L} contested", "{L} is contested"], "{L} noktası çekişmeli!"),
+    (["Neutralizing {L}", "{L} neutralized"], "{L} noktası etkisizleştiriliyor!"),
+    (["Bomb planted at {L}", "The bomb has been planted at {L}", "Bomb has been planted at {L}", "Bomb planted on {L}"],
+     "Bomba {L} noktasına kuruldu!"),
+    (["Plant the bomb at {L}", "Plant at {L}", "Plant on {L}"], "Bombayı {L} noktasına kur!"),
+    (["Bomb site {L}", "Site {L}"], "{L} bomba noktası"),
+    (["M-COM {L}", "M-COM station {L}"], "{L} M-COM istasyonu"),
+    (["M-COM {L} destroyed", "M-COM station {L} destroyed"], "{L} M-COM istasyonu yok edildi!"),
+    (["M-COM {L} armed", "M-COM station {L} armed", "{L} is armed"], "{L} M-COM istasyonu kuruldu!"),
+    (["Objective {L}", "Point {L}", "Flag {L}"], "{L} noktası"),
+    (["Enemies at {L}", "Enemy at {L}", "Contact at {L}"], "{L} noktasında düşman var!"),
+    (["I'm at {L}", "I am at {L}"], "{L} noktasındayım."),
+    (["On my way to {L}", "Heading to {L}", "Moving to {L}"], "{L} noktasına gidiyorum."),
+]
+
+CAGRILAR = [("Alpha", "Alfa"), ("Bravo", "Bravo"), ("Charlie", "Çarli"), ("Delta", "Delta"), ("Echo", "Eko")]
+TIM_EMIRLERI = [  # (İngilizce, Türkçe çoğul emir)
+    ("move up", "ilerleyin!"), ("move in", "içeri girin!"), ("hold position", "mevzinizi koruyun!"),
+    ("hold your position", "mevzinizi koruyun!"), ("fall back", "geri çekilin!"), ("go", "harekete geçin!"),
+    ("go go go", "harekete geçin!"), ("on me", "bana katılın!"), ("regroup", "toplanın!"), ("breach", "içeri dalın!"),
+    ("cover us", "bizi koruyun!"), ("flank left", "soldan dolaşın!"), ("flank right", "sağdan dolaşın!"),
+    ("hold fire", "ateş etmeyin!"), ("open fire", "ateş açın!"), ("weapons free", "ateş serbest!"),
+    ("stand by", "beklemede kalın."), ("report", "rapor verin."), ("sitrep", "durum raporu verin."),
+    ("move out", "harekete geçin!"), ("push forward", "ilerleyin!"), ("take the left", "sol tarafı alın!"),
+    ("take the right", "sağ tarafı alın!"), ("take the roof", "çatıyı alın!"), ("watch the rear", "arkayı kollayın!"),
+    ("get to the chopper", "helikoptere gidin!"), ("get to the LZ", "iniş bölgesine gidin!"), ("clear the building", "binayı temizleyin!"),
+]
+TIM_DURUMLARI = [  # (İngilizce, Türkçe yüklem)
+    ("in position", "mevzide."), ("is in position", "mevzide."), ("ready", "hazır."), ("is ready", "hazır."),
+    ("standing by", "beklemede."), ("is standing by", "beklemede."), ("moving", "harekette."), ("moving in", "içeri giriyor."),
+    ("is down", "düştü!"), ("down", "düştü!"), ("is pinned down", "sıkıştı!"), ("pinned down", "sıkıştı!"),
+    ("taking fire", "ateş altında!"), ("is taking fire", "ateş altında!"), ("needs backup", "destek istiyor!"),
+    ("needs support", "destek istiyor!"), ("is clear", "temiz."), ("clear", "temiz."), ("is wiped out", "yok edildi!"),
+    ("is out", "devre dışı!"), ("is on the way", "yolda."), ("en route", "yolda."), ("has the package", "paketi aldı."),
+    ("is at the objective", "hedefte."), ("at the objective", "hedefte."),
+]
+
+SERILER = [  # (İngilizce, Türkçe yalın, "düşman/dost ..." tamlamasındaki hali)
+    ("UAV", "İHA", "İHA'sı"), ("Counter UAV", "Karşı İHA", "karşı İHA'sı"), ("Advanced UAV", "Gelişmiş İHA", "gelişmiş İHA'sı"),
+    ("Spy Plane", "Casus uçak", "casus uçağı"), ("Counter Spy Plane", "Karşı casus uçak", "karşı casus uçağı"),
+    ("Recon Drone", "Keşif dronu", "keşif dronu"), ("Bomb Drone", "Bomba dronu", "bomba dronu"),
+    ("Cruise Missile", "Seyir füzesi", "seyir füzesi"), ("Predator Missile", "Predator füzesi", "Predator füzesi"),
+    ("Airstrike", "Hava saldırısı", "hava saldırısı"), ("Precision Airstrike", "Hassas hava saldırısı", "hassas hava saldırısı"),
+    ("Cluster Strike", "Misket bombası saldırısı", "misket bombası saldırısı"), ("Mortar Strike", "Havan saldırısı", "havan saldırısı"),
+    ("Artillery Strike", "Topçu saldırısı", "topçu saldırısı"), ("Napalm Strike", "Napalm saldırısı", "napalm saldırısı"),
+    ("White Phosphorus", "Beyaz fosfor", "beyaz fosforu"), ("Care Package", "Yardım paketi", "yardım paketi"),
+    ("Emergency Airdrop", "Acil ikmal", "acil ikmali"), ("Sentry Gun", "Nöbetçi taret", "nöbetçi tareti"),
+    ("Shield Turret", "Kalkanlı taret", "kalkanlı tareti"), ("Attack Helicopter", "Saldırı helikopteri", "saldırı helikopteri"),
+    ("Chopper Gunner", "Helikopter nişancısı", "helikopter nişancısı"), ("Gunship", "Ateş destek uçağı", "ateş destek uçağı"),
+    ("VTOL Jet", "Dikey kalkışlı jet", "dikey kalkışlı jeti"), ("Stealth Bomber", "Hayalet bombardıman uçağı", "hayalet bombardıman uçağı"),
+    ("Juggernaut", "Juggernaut zırhı", "Juggernaut zırhı"), ("EMP", "EMP", "EMP'si"), ("Helicopter", "Helikopter", "helikopteri"),
+    ("Jet", "Jet", "jeti"), ("Drone", "Dron", "dronu"), ("Tank", "Tank", "tankı"), ("Sniper", "Keskin nişancı", "keskin nişancısı"),
+]
+
+
+def seri_kaliplari(en, tr, iy):
+    bt = buyuk(iy)
+    return [
+        (["Enemy {S} inbound", "Enemy {S} incoming", "Enemy {S} is coming", "Hostile {S} inbound"], f"Düşman {iy} geliyor!"),
+        (["Enemy {S} overhead", "Enemy {S} up", "Enemy {S} is up", "Enemy {S} online", "Enemy {S} active",
+          "Enemy {S} spotted", "Enemy {S} detected"], f"Düşman {iy} tespit edildi!"),
+        (["Enemy {S} destroyed", "Enemy {S} down", "Enemy {S} shot down", "Enemy {S} neutralized"], f"Düşman {iy} yok edildi!"),
+        (["Friendly {S} inbound", "Friendly {S} incoming", "Our {S} is inbound"], f"Dost {iy} geliyor!"),
+        (["Friendly {S} up", "Friendly {S} online", "Friendly {S} overhead", "Friendly {S} active", "Our {S} is up"],
+         f"Dost {iy} devrede!"),
+        (["Friendly {S} destroyed", "Friendly {S} down", "Our {S} is down", "Our {S} was destroyed"], f"Dost {iy} yok edildi!"),
+        (["{S} ready", "{S} available", "{S} is ready", "{S} earned"], f"{tr} hazır."),
+        (["{S} inbound", "{S} incoming", "{S} on the way"], f"{tr} geliyor!"),
+        (["{S} online", "{S} active", "{S} deployed"], f"{tr} devrede."),
+        (["{S} destroyed", "{S} down", "{S} shot down"], f"{tr} yok edildi!"),
+        (["{S} offline", "{S} expired"], f"{tr} devre dışı."),
+        (["Calling in {S}", "Calling in a {S}", "Calling in an {S}", "Deploying {S}"], f"{tr} çağırıyorum!"),
+    ]
+
+
+POLIS_YON = [("north", "kuzey", "kuzeye"), ("south", "güney", "güneye"), ("east", "doğu", "doğuya"), ("west", "batı", "batıya"),
+             ("northeast", "kuzeydoğu", "kuzeydoğuya"), ("northwest", "kuzeybatı", "kuzeybatıya"),
+             ("southeast", "güneydoğu", "güneydoğuya"), ("southwest", "güneybatı", "güneybatıya")]
+POLIS_YON_KALIPLARI = [
+    (["Suspect heading {d}", "Suspect is heading {d}", "Suspect fleeing {d}", "Suspect is fleeing {d}",
+      "Suspect is headed {d}", "Suspect going {d}"], "Şüpheli {dat} doğru kaçıyor."),
+    (["Suspect vehicle heading {d}", "Suspect vehicle is heading {d}", "Suspect vehicle fleeing {d}"],
+     "Şüpheli araç {dat} doğru gidiyor."),
+    (["Suspect last seen heading {d}", "Suspect was last seen heading {d}"], "Şüpheli en son {dat} doğru giderken görüldü."),
+    (["Heading {d}", "Going {d}", "Headed {d}"], "{Dat} doğru."),
+    (["{d}bound", "Heading {d}bound"], "{Yon} yönünde."),
+    (["They're heading {d}", "They are heading {d}", "They're going {d}"], "{Dat} doğru gidiyorlar!"),
+    (["We're heading {d}", "We are heading {d}"], "{Dat} doğru gidiyoruz."),
+    (["Go {d}", "Head {d}", "Drive {d}"], "{Dat} doğru git."),
+    (["Shots fired, {d} side", "Shots fired on the {d} side"], "Ateş açıldı, {yon} tarafı!"),
+    (["Enemies to the {d}", "Enemy to the {d}", "Contact to the {d}", "Contact {d}"], "{Yon} tarafında düşman var!"),
+    (["Move {d}", "Push {d}"], "{Dat} doğru ilerle!"),
+]
+
+# =====================================================================================
 # SAYILAR
 # =====================================================================================
 SAYI_EN = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
@@ -527,7 +680,7 @@ SAYI_TR = ["sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "s
 
 
 def ana():
-    s = Sozluk(DOSYA)
+    s = Sozluk(DOSYA, stil=None)  # anahtarlar yalnız genel kurallarla
     with open(DOSYA, encoding="utf-8") as f:
         root = json.load(f)
     eski = dict(root["phrases"])
@@ -544,6 +697,8 @@ def ana():
     # --- elle yazılmış özgün replikler
     for en, tr in elle.KALIPLAR:
         ekle(en, tr, "elle")
+    for en, tr in elle_ek.KALIPLAR:
+        ekle(en, tr, "elle2")
 
     # --- fiil kalıpları
     for satir in FIILLER:
@@ -619,6 +774,42 @@ def ana():
         ekle(f"Clear {yen}", f"{buyuk(ytr)} temiz.", "telsiz")
         ekle(f"Shots fired {yen}!", f"{buyuk(ytr)} ateş açıldı!", "telsiz")
 
+    # --- hedef noktaları (A–G)
+    for L in HARFLER:
+        for bicimler, tr in NOKTA_KALIPLARI:
+            for b in bicimler:
+                ekle(b.replace("{L}", L), tr.replace("{L}", L), "nokta")
+
+    # --- tim çağrı adları
+    for c, ctr in CAGRILAR:
+        for en, tr in TIM_EMIRLERI:
+            for b in (f"{c} team, {en}", f"{c}, {en}", f"{c} team {en}", f"{c} squad, {en}"):
+                ekle(b, f"{ctr} timi, {tr}", "tim")
+        for en, tr in TIM_DURUMLARI:
+            for b in (f"{c} team {en}", f"{c} {en}", f"{c} squad {en}"):
+                ekle(b, f"{ctr} timi {tr}", "tim")
+        ekle(f"{c} team", f"{ctr} timi", "tim")
+        ekle(f"This is {c}", f"Burası {ctr}.", "tim")
+        ekle(f"This is {c} team", f"Burası {ctr} timi.", "tim")
+        ekle(f"{c} team, do you copy?", f"{ctr} timi, beni duyuyor musunuz?", "tim")
+        ekle(f"{c}, do you copy?", f"{ctr}, beni duyuyor musun?", "tim")
+        ekle(f"{c} team, come in", f"{ctr} timi, cevap verin.", "tim")
+        ekle(f"{c}, come in", f"{ctr}, cevap ver.", "tim")
+
+    # --- seri ödülleri
+    for en, tr, iy in SERILER:
+        for bicimler, t in seri_kaliplari(en, tr, iy):
+            for b in bicimler:
+                ekle(b.replace("{S}", en), t, "seri")
+
+    # --- polis telsizi yönleri
+    for d, yon, dat in POLIS_YON:
+        for bicimler, t in POLIS_YON_KALIPLARI:
+            tr = (t.replace("{dat}", dat).replace("{Dat}", buyuk(dat))
+                  .replace("{yon}", yon).replace("{Yon}", buyuk(yon)))
+            for b in bicimler:
+                ekle(b.replace("{d}", d), buyuk(tr), "yon")
+
     # --- tuş ipuçları
     for satir in EYLEMLER:
         f = Fiil(satir[0], satir[1], satir[2] if len(satir) > 2 else None)
@@ -682,8 +873,47 @@ def ana():
         ekle(f"{e} million dollars", f"{buyuk(t)} milyon dolar.", "sayi")
         ekle(f"{e} thousand dollars", f"{buyuk(t)} bin dolar.".replace("Bir bin", "Bin"), "sayi")
 
+    # --- genel sözlükteki yanlış karşılıkların düzeltmesi
+    duz = 0
+    for en, tr in elle_ek.DUZELT:
+        k = s._key(en)
+        hedef = yeni if k in yeni else eski
+        if hedef.get(k) != tr:
+            hedef[k] = tr
+            duz += 1
+    sayac["düzeltme"] = duz
+
+    # --- üsluplar: sokak (GTA), asker (CoD, Battlefield)
+    def kurallar(liste):  # aynı kalıp iki kez gelirse ilki kalır
+        gor, out = set(), []
+        for a, b in liste:
+            if a not in gor:
+                gor.add(a)
+                out.append([a, b])
+        return out
+
+    def kaliplar(liste):
+        out = {}
+        for en, tr in liste:
+            k = s._key(en)
+            if k and k not in out:
+                out[k] = tr
+        return out
+
+    rutbe = [(b.replace("{R}", R), tr.replace("{R}", buyuk(r)).replace("{r}", r))
+             for R, r in uslup.RUTBELER for bicimler, tr in uslup.RUTBE_KALIPLARI for b in bicimler]
+    root["styles"] = {
+        "sokak": {"pre": kurallar(uslup.SOKAK_PRE), "post": kurallar(uslup.SOKAK_POST),
+                  "vocatives": uslup.SOKAK_HITAP, "phrases": kaliplar(uslup.SOKAK_KALIP)},
+        "asker": {"pre": kurallar(uslup.ASKER_PRE), "post": kurallar(uslup.ASKER_POST),
+                  "vocatives": uslup.ASKER_HITAP, "phrases": kaliplar(uslup.ASKER_KALIP + rutbe)},
+    }
+    # sokak ağzına özgü Türkçe kurallar artık yalnız "sokak" üslubunda (diğer oyunlar düz Türkçe)
+    tasinan = {a for a, _ in uslup.SOKAK_POST}
+    root["post"] = [r for r in root["post"] if r[0] not in tasinan]
+
     root["phrases"] = {**eski, **yeni}
-    root["version"] = max(2, int(root.get("version", 1)) + 1) if len(yeni) else root.get("version", 1)
+    root["version"] = max(3, int(root.get("version", 1)) + (1 if yeni else 0))
     with open(DOSYA, "w", encoding="utf-8") as f:
         f.write("{\n")
         f.write(f'"version": {root["version"]},\n')
@@ -692,11 +922,12 @@ def ana():
                     for k, v in root["phrases"].items()]
         f.write(",\n".join(satirlar))
         f.write("\n},\n")
-        for anahtar in ("pre", "post", "vocatives"):
+        for anahtar in ("pre", "post", "vocatives", "styles"):
             f.write(f'"{anahtar}": ' + json.dumps(root[anahtar], ensure_ascii=False, indent=0) +
-                    ("" if anahtar == "vocatives" else ",") + "\n")
+                    ("" if anahtar == "styles" else ",") + "\n")
         f.write("}\n")
-    print("Eski:", len(eski), " Yeni:", len(yeni), " Toplam:", len(root["phrases"]))
+    print("Eski:", len(eski), " Yeni:", len(yeni), " Toplam:", len(root["phrases"]),
+          " Üslup:", {k: len(v["phrases"]) for k, v in root["styles"].items()})
     for g, n in sorted(sayac.items(), key=lambda x: -x[1]):
         print(f"  {g:8s} {n}")
 

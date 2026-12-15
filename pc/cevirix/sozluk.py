@@ -5,6 +5,7 @@ Telefon sürümündeki OfflineSlang'in birebir karşılığı:
 2) İngilizce sokak ağzı düzeltme: gonna/wanna/ain't... çeviriden önce düz İngilizceye çevrilir.
 3) Türkçe sokak ağzı: çeviri çıktısındaki resmî dil (Siz, -misiniz...) samimileşir.
 4) Hitaplar: "bro, man, dude" cümleden ayrılır, Türkçeye "kanka, lan, abi" olarak geri eklenir.
+Üslup ("styles"): genel kuralların üstüne oyuna göre ek kurallar; PC GTA için "sokak" kullanır.
 """
 import json
 import re
@@ -46,11 +47,15 @@ def kucuk_bas(s):
 
 
 class Sozluk:
-    def __init__(self, path=None):
+    def __init__(self, path=None, stil="sokak"):
+        """stil: sokak_sozlugu.json "styles" içinden üslup adı (sokak, asker); None: yalnız genel kurallar."""
+        self.stil = stil
         self.phrases = {}
-        self.pre = []
-        self.post = []
-        self.vocatives = {}
+        self.pre = []          # genel kurallar (sözlük anahtarları bununla üretilir)
+        self.post = []         # genel + üslup
+        self.vocatives = {}    # genel + üslup
+        self.stil_phrases = {}
+        self.stil_pre = []
         self._bas_hitap = None
         self._son_hitap = None
         if path:
@@ -58,7 +63,7 @@ class Sozluk:
 
     @property
     def boyut(self):
-        return len(self.phrases)
+        return len(self.phrases) + len(self.stil_phrases)
 
     def load(self, path):
         try:
@@ -66,10 +71,14 @@ class Sozluk:
                 root = json.load(f)
         except Exception:
             return
+        st = (root.get("styles") or {}).get(self.stil) or {} if self.stil else {}
         self.phrases = dict(root.get("phrases", {}))
+        self.stil_phrases = dict(st.get("phrases") or {})
         self.pre = self._kurallar(root.get("pre", []), re.IGNORECASE)
-        self.post = self._kurallar(root.get("post", []), 0)
+        self.stil_pre = self._kurallar(st.get("pre", []), re.IGNORECASE)
+        self.post = self._kurallar(root.get("post", []), 0) + self._kurallar(st.get("post", []), 0)
         self.vocatives = {k.lower(): v for k, v in (root.get("vocatives") or {}).items()}
+        self.vocatives.update({k.lower(): v for k, v in (st.get("vocatives") or {}).items()})
         if self.vocatives:
             alt = "|".join(re.escape(k) for k in sorted(self.vocatives, key=len, reverse=True))
             self._bas_hitap = re.compile(rf"^({alt})[,!]?\s+(.+)$", re.IGNORECASE)
@@ -107,28 +116,41 @@ class Sozluk:
                 pass
         return t
 
-    def _key(self, s):
+    def _key(self, s, kurallar=None):
+        """Sözlük anahtarı; kurallar verilmezse yalnız genel kurallar (üretici de bunu kullanır)."""
         q = "?" if s.strip().endswith("?") else ""
         t = s.lower().replace("’", "'").replace("‘", "'")
-        t = self._uygula(self.pre, t)
+        t = self._uygula(self.pre if kurallar is None else kurallar, t)
         t = _GDROP.sub(lambda m: m.group(1) + "ing", t)
         t = self._contractions(t).replace("'", "")
         k = re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", t)).strip()
         return k + q if k else ""
 
+    @staticmethod
+    def _bul(sozluk, k):
+        v = sozluk.get(k)
+        if v is None and k.endswith("?"):
+            v = sozluk.get(k[:-1])
+        return v
+
     def _lookup(self, sentence):
+        """Telefondaki OfflineSlang.lookup ile aynı sıra: üslup kalıpları, sonra genel kalıplar."""
         k = self._key(sentence)
         if not k:
             return None
-        v = self.phrases.get(k)
-        if v is None and k.endswith("?"):
-            v = self.phrases.get(k[:-1])
-        return v
+        if not self.stil_phrases and not self.stil_pre:
+            return self._bul(self.phrases, k)
+        ks = self._key(sentence, self.pre + self.stil_pre) if self.stil_pre else k
+        for sozluk, anahtar in ((self.stil_phrases, ks), (self.stil_phrases, k), (self.phrases, ks), (self.phrases, k)):
+            v = self._bul(sozluk, anahtar)
+            if v is not None:
+                return v
+        return None
 
     def ceviriye_hazirla(self, s):
         """Çeviri motoruna gidecek metin: büyük/küçük harf korunur, sokak ağzı düzeltilir."""
         t = s.replace("’", "'").replace("‘", "'")
-        t = self._uygula(self.pre, t)
+        t = self._uygula(self.pre + self.stil_pre, t)
         t = _GDROP.sub(lambda m: m.group(1) + "ing", t)
         return self._contractions(t)
 
