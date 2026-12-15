@@ -38,11 +38,17 @@ object TextTools {
     )
     private val endPunct = Regex("[!?.…]$")
 
+    // PS5'in kendi bildirimi ("Remote Play connected"; Türkçe PS5'te "Uzaktan Oynama bağlandı"): çevrilmez, yazılmaz
+    private val PS_NOTICES = listOf("remoteplay", "remotepiay", "uzaktanoynama")
+    private val PS_NOTICE_WORDS = setOf("connected", "disconnected", "bağlandı", "bağlantıkesildi")
+
     /**
      * Plaka, marka, tabela gibi diyalog olmayan yazıları ayıklar.
      * Ör. "z G03-821", "6ABC123", "Ubermacht", "Grotti Turismo", "Bean Machine".
      */
     fun isNoiseLine(line: String): Boolean {
+        val n = normalize(line)
+        if (PS_NOTICES.any { it in n } || n in PS_NOTICE_WORDS) return true
         val tokens = line.split(spaces).filter { it.isNotBlank() }
         if (tokens.isEmpty()) return true
         var realWords = 0

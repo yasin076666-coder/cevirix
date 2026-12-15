@@ -436,13 +436,12 @@ class StreamCapture(private val activity: Activity, private val surfaceView: Sur
         val tvState = if (s.tvClients > 0) "TV ✓" else "TV ✗"
         val errText = if (s.copyFail > 0) " hata ${s.copyFail} (kod ${s.copyErr})" else ""
         val raw = s.rawText.take(60)
-        val tr = s.lastTr.take(70)
         val pv = AppState.preview.value
         if (pv != null && pv !== shownPreview) {
             shownPreview = pv
             hudImage?.setImageBitmap(pv)
         }
         tv.text = "Çevirix · $tvState · kopya ${s.copyOk}$errText · okuma ${s.ocrRuns}\n" +
-            "EN: ${raw.ifBlank { "—" }}\nTR: ${tr.ifBlank { "—" }}\nKüçük pencereye almak için dokun"
+            "EN: ${raw.ifBlank { "—" }}\nKüçük pencereye almak için dokun" // Türkçesi altta büyük yazıyla (iki kez görünmesin)
     }
 }
