@@ -14,7 +14,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * Görev tarifleri ayrı bir kartta (başlık + numaralı adımlar) çıkar, kısa süre sonra kendiliğinden kalkar:
- * hedef yazısına göre kısa ipucu ("Lose the cops"), GTA V'te görev adı ekrana gelince görevin tarifi.
+ * hedef yazısına göre kısa ipucu ("Lose the cops"), görev adı ekrana gelince görevin tarifi.
  * Çevrimdışı tarif yoksa Gemini'ye sorulur (anahtar varsa); bulunan tarif telefonda saklanır.
  */
 object MissionGuide {
@@ -69,15 +69,22 @@ Kullanıcı bir oyunun adını ve bir görevin (bölümün) adını verir. Bu g�
     fun onScreenLines(lines: List<LiveLine>) {
         if (!Prefs.missionGuides) return
         val b = book ?: return
-        val game = GameProfile.current.id
+        val p = GameProfile.current
+        val game = p.id
         if (lines.any { b.isEnd(it.text) }) {
             endMission()
             return
         }
-        // GTA V görev adı sağ altta büyük yazıyla çıkar; liste/menüde birden çok ad görünürse görev başlamamıştır
+        // görev adı oyunun gösterdiği bölgede aranır; liste/menüde birden çok ad görünürse görev başlamamıştır
+        val zone = p.titleZone
         val titles = lines.mapNotNull { l ->
-            val box = l.box ?: return@mapNotNull null
-            if ((box.left + box.right) / 2 >= 0.5 && (box.top + box.bottom) / 2 >= 0.55) b.missionFor(game, l.text) else null
+            if (zone != null) {
+                val box = l.box ?: return@mapNotNull null
+                val cx = (box.left + box.right) / 2
+                val cy = (box.top + box.bottom) / 2
+                if (cx < zone[0] || cx > zone[2] || cy < zone[1] || cy > zone[3]) return@mapNotNull null
+            }
+            b.missionFor(game, l.text)?.takeIf { it.auto }
         }.distinctBy { it.key }
         trackTitle(titles.singleOrNull())
         for (l in lines) b.tipFor(game, l.text)?.let { showTip(it); return }

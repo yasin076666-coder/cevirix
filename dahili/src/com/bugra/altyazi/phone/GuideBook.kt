@@ -7,12 +7,13 @@ import kotlin.math.max
 
 /**
  * Görev tarifleri (assets/gorev_tarifleri.json), Android'e bağlı değil:
- * hedef yazısına göre kısa ipucu ("Lose the cops" → polisten kurtulma), GTA V görev adına göre tarif
+ * hedef yazısına göre kısa ipucu ("Lose the cops" → polisten kurtulma), görev adına göre tarif
  * ve ekrana çizilecek kart (başlık + numaralı adımlar).
  */
 class GuideBook(json: String) {
     class Tip(val id: String, val games: Set<String>, val rx: Regex, val title: String, val steps: List<String>)
-    class Mission(val game: String, val title: String, val key: String, val steps: List<String>)
+    /** auto=false: ad harita/semt/kişi adıyla aynı; ekranda görülünce açılmaz, yalnız elle aranır. */
+    class Mission(val game: String, val title: String, val key: String, val steps: List<String>, val auto: Boolean = true)
 
     val tips: List<Tip>
     private val missions: Map<String, Mission> // "oyun|anahtar" → görev
@@ -29,7 +30,7 @@ class GuideBook(json: String) {
             for (game in all.keys()) for (o in objects(all.optJSONArray(game))) {
                 val title = o.optString("title")
                 val key = norm(title)
-                if (key.length >= 4) m["$game|$key"] = Mission(game, title, key, strings(o.optJSONArray("steps")))
+                if (key.length >= 4) m["$game|$key"] = Mission(game, title, key, strings(o.optJSONArray("steps")), o.optBoolean("auto", true))
             }
         }
         missions = m

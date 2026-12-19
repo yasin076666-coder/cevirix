@@ -768,7 +768,7 @@
                             style="@style/CxAciklama"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Hedef yazısı çıkınca (polisten kurtul, bombayı kur, noktayı ele geçir…) kısa tarif ayrı balonda görünür. GTA V'te görev başlayınca görevin tarifi gelir. Çevrimdışı listede olmayan görevler Gemini'ye sorulur." />
+                            android:text="Hedef yazısı çıkınca (polisten kurtul, bombayı kur, noktayı ele geçir…) kısa tarif ayrı balonda görünür. GTA V, GTA 6, Black Ops 7, Modern Warfare 4 ve Battlefield 6'da görev başlayınca görevin tarifi gelir. Çevrimdışı listede olmayan görevler Gemini'ye sorulur." />
 
                         <com.google.android.material.textfield.TextInputLayout
                             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"

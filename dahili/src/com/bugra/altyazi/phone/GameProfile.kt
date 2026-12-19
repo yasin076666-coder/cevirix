@@ -18,6 +18,8 @@ enum class GameProfile(
     val style: String,
     /** Görev tarifi balonunun yeri: sol, üst, sağ, en alt (0–1); oyunun arayüzüyle çakışmayan boş bölge. */
     val guideBox: FloatArray,
+    /** Görev adının çıktığı bölge (sol, üst, sağ, alt; yazının ortası bu bölgede olmalı); null: ekranın her yeri. */
+    val titleZone: FloatArray? = null,
 ) {
     GTA6(
         "gta6", "GTA 6", 72, 96,
@@ -61,6 +63,7 @@ Vagos
 Lost MC""", false,
         listOf(floatArrayOf(0f, 0.70f, 0.24f, 1f), floatArrayOf(0.72f, 0.84f, 1f, 1f), floatArrayOf(0.80f, 0f, 1f, 0.14f)),
         "sokak", floatArrayOf(0.015f, 0.22f, 0.31f, 0.66f),
+        floatArrayOf(0.5f, 0.55f, 1f, 1f), // GTA V görev adını sağ altta büyük yazıyla gösterir
     ),
     COD(
         "cod", "Call of Duty", 70, 93,
