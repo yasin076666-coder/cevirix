@@ -3,6 +3,8 @@
 Telefon (OfflineSlang.kt) ve PC (pc/cevirix/sozluk.py) seçili oyunun üslubunu genel kuralların ÜSTÜNE uygular:
   sokak : GTA 6, GTA V    -> sokak ağzı, çete argosu ("kanka", "aynasızlar", İspanyolca sokak sözleri)
   asker : Call of Duty, Battlefield -> askerî telsiz dili ("Anlaşıldı", "komutanım", NATO kısaltmaları)
+  yaris : F1 25, Assetto Corsa Competizione -> yarış mühendisi telsizi, yarış yönetimi ve ayar menüleri
+  dovus : Mortal Kombat -> spiker sözleri ("Bitir onu!", "Kusursuz Zafer!"), bitiriş adları aynen
 pre      : çeviriden önce İngilizce argo/kısaltma -> düz İngilizce (Java düzenli ifadesi, büyük/küçük harf duyarsız)
 post     : çeviri motorunun Türkçesi -> üsluba uygun Türkçe (büyük/küçük harf duyarlı)
 vocatives: "bro, sir, sergeant" gibi hitaplar (cümleden ayrılır, Türkçesi geri eklenir)
@@ -243,3 +245,167 @@ ASKER_KALIP = [
     ("Handling", "Kullanım"), ("Stock", "Dipçik"), ("Assault", "Taarruz"), ("Engineer", "İstihkâmcı"),
     ("Support", "Destek"), ("Recon", "Keşif"),
 ]
+
+
+# =====================================================================================
+# YARIŞ (F1 25, Assetto Corsa Competizione)
+# =====================================================================================
+YARIS_PRE = []
+
+# "pit" çeviri motorunda "çukur" olur (pit/pit yolu oyun terimleriyle de korunur)
+YARIS_POST = kelime("çukur durağı", "pit stop") + kelime("çukur şeridi", "pit yolu") + kelime("çukura", "pite") \
+    + kelime("çukurdan", "pitten") + kelime("çukur", "pit") + kelime("güvenlik arabası", "güvenlik aracı") \
+    + kelime("fren önyargısı", "fren dengesi") + kelime("kutup pozisyonu", "pole pozisyonu")
+
+YARIS_HITAP = {}
+
+YARIS_KALIP = [
+    # yarış mühendisi telsizi
+    ("Box, box", "Pite gir, pite gir!"), ("Box box box", "Pite gir!"), ("Box this lap", "Bu tur pite gir."),
+    ("Box this lap, box this lap", "Bu tur pite gir, bu tur pite gir."), ("Box now", "Hemen pite gir!"),
+    ("Box next lap", "Gelecek tur pite gir."), ("Box, box, box", "Pite gir!"), ("Stay out", "Pistte kal."),
+    ("Stay out, stay out", "Pistte kal, pistte kal!"), ("We're staying out", "Pistte kalıyoruz."),
+    ("Push now", "Şimdi yüklen!"), ("Push, push", "Yüklen, yüklen!"), ("Keep pushing", "Yüklenmeye devam et."),
+    ("Full push", "Sonuna kadar yüklen!"), ("Push to the end", "Sonuna kadar yüklen!"),
+    ("Bring it home", "Arabayı eve getir."), ("Bring the car home", "Arabayı eve getir."),
+    ("Manage your tyres", "Lastiklerini koru."), ("Look after your tyres", "Lastiklerine dikkat et."),
+    ("Look after the tyres", "Lastiklere dikkat et."), ("Tyres are getting old", "Lastikler eskiyor."),
+    ("Lift and coast", "Gazı erken bırak, süzül."), ("Save fuel", "Yakıt tasarrufu yap."),
+    ("We need to save fuel", "Yakıt tasarrufu yapmamız lazım."), ("Fuel is critical", "Yakıt kritik seviyede."),
+    ("Gap is closing", "Fark kapanıyor."), ("The gap is closing", "Fark kapanıyor."),
+    ("Car behind is faster", "Arkadaki araç daha hızlı."), ("Defend your position", "Pozisyonunu savun."),
+    ("Defend", "Savun!"), ("Attack", "Atak yap!"), ("Overtake", "Sollama"), ("Overtake mode", "Sollama modu"),
+    ("Use your overtake button", "Sollama düğmesini kullan."), ("DRS enabled", "DRS açık."),
+    ("DRS is enabled", "DRS açık."), ("DRS disabled", "DRS kapalı."), ("DRS is disabled", "DRS kapalı."),
+    ("DRS available", "DRS kullanılabilir."), ("Rain expected", "Yağmur bekleniyor."),
+    ("Rain incoming", "Yağmur geliyor."), ("You have a puncture", "Lastiğin patladı!"), ("Puncture", "Lastik patladı!"),
+    ("It's lights out and away we go", "Işıklar söndü, yarış başladı!"), ("Lights out", "Işıklar söndü!"),
+    ("One lap to go", "Son 1 tur."),
+    # yarış yönetimi ve bayraklar
+    ("Safety car", "Güvenlik aracı"), ("Safety car deployed", "Güvenlik aracı piste çıktı."),
+    ("Safety car in this lap", "Güvenlik aracı bu tur pite giriyor."), ("Safety car ending", "Güvenlik aracı dönemi bitiyor."),
+    ("Virtual safety car", "Sanal güvenlik aracı"), ("Virtual safety car deployed", "Sanal güvenlik aracı devrede."),
+    ("Virtual safety car ending", "Sanal güvenlik aracı bitiyor."), ("Yellow flag", "Sarı bayrak"),
+    ("Yellow flags", "Sarı bayraklar"), ("Double yellow flags", "Çift sarı bayrak"), ("Blue flag", "Mavi bayrak"),
+    ("Blue flags", "Mavi bayraklar"), ("Red flag", "Kırmızı bayrak"), ("Green flag", "Yeşil bayrak"),
+    ("White flag", "Beyaz bayrak"), ("Black flag", "Siyah bayrak"), ("Chequered flag", "Damalı bayrak"),
+    ("Checkered flag", "Damalı bayrak"), ("Track clear", "Pist temiz."), ("Track limits", "Pist sınırları"),
+    ("Track limits warning", "Pist sınırı uyarısı"), ("Corner cutting warning", "Viraj kesme uyarısı"),
+    ("Lap invalidated", "Tur geçersiz sayıldı."), ("Lap time deleted", "Tur süresi silindi."),
+    ("Invalid lap", "Geçersiz tur"), ("Penalty", "Ceza"), ("Time penalty", "Zaman cezası"),
+    ("5 second time penalty", "5 saniye zaman cezası"), ("5 second penalty", "5 saniye ceza"),
+    ("10 second penalty", "10 saniye ceza"), ("Drive-through penalty", "Pitten geçiş cezası"),
+    ("Drive through penalty", "Pitten geçiş cezası"), ("Stop and go penalty", "Dur-kalk cezası"),
+    ("Stop-go penalty", "Dur-kalk cezası"), ("Serve penalty", "Cezayı çek"), ("Penalty served", "Ceza tamamlandı"),
+    ("Give back position", "Pozisyonu geri ver"), ("Give the position back", "Pozisyonu geri ver."),
+    ("Slow down", "Yavaşla!"), ("Warning", "Uyarı"), ("Disqualified", "Diskalifiye"), ("Retired", "Yarış dışı"),
+    ("DNF", "Bitiremedi"), ("Collision", "Çarpışma"), ("Unsafe release", "Güvensiz pit çıkışı"),
+    ("Ignoring blue flags", "Mavi bayrağa uymama"), ("Speeding in the pit lane", "Pit yolunda hız ihlali"),
+    ("Pit lane speeding", "Pit yolunda hız ihlali"),
+    # pit
+    ("Pit stop", "Pit stop"), ("Pit lane", "Pit yolu"), ("Pit entry", "Pit girişi"), ("Pit exit", "Pit çıkışı"),
+    ("Pit lane open", "Pit yolu açık"), ("Pit lane closed", "Pit yolu kapalı"), ("Pit wall", "Pit duvarı"),
+    ("Pit limiter", "Pit hız sınırlayıcısı"), ("Pit limiter on", "Pit hız sınırlayıcısı açık"),
+    ("Pit limiter off", "Pit hız sınırlayıcısı kapalı"), ("Pit window open", "Pit penceresi açık"),
+    ("Pit window opens", "Pit penceresi açılıyor"), ("Pit window closed", "Pit penceresi kapandı"),
+    ("Mandatory pit stop", "Zorunlu pit stop"), ("Mandatory pit stop served", "Zorunlu pit stop tamamlandı"),
+    ("Pit strategy", "Pit stratejisi"), ("Driver swap", "Pilot değişimi"), ("Refuel", "Yakıt ikmali"),
+    ("Fuel to add", "Eklenecek yakıt"), ("Tyre set", "Lastik seti"), ("Change tyres", "Lastik değiştir"),
+    ("Change brakes", "Frenleri değiştir"), ("Brake pads", "Fren balataları"), ("Repair bodywork", "Kaportayı onar"),
+    ("Repair suspension", "Süspansiyonu onar"), ("Return to pits", "Pite dön"), ("Return to garage", "Garaja dön"),
+    # yarış ve süre
+    ("Formation lap", "Isınma turu"), ("Rolling start", "Hareketli start"), ("Standing start", "Duran start"),
+    ("Fastest lap", "En hızlı tur"), ("New fastest lap", "Yeni en hızlı tur!"), ("Best lap", "En iyi tur"),
+    ("Lap time", "Tur süresi"), ("Last lap time", "Son tur süresi"), ("Lap", "Tur"), ("Laps", "Tur"),
+    ("Purple sector", "Mor sektör (en hızlı)"), ("Green sector", "Yeşil sektör (kişisel en iyi)"),
+    ("Sector 1", "1. sektör"), ("Sector 2", "2. sektör"), ("Sector 3", "3. sektör"), ("Gap", "Fark"),
+    ("Interval", "Ara fark"), ("Leader", "Lider"), ("Pole position", "Pole pozisyonu"), ("Pole", "Pole"),
+    ("Grid", "Grid"), ("Starting grid", "Start dizilişi"), ("Grid penalty", "Grid cezası"),
+    ("Parc fermé", "Kapalı park (parc fermé)"), ("Podium", "Podyum"), ("Race winner", "Yarış galibi"),
+    ("Points", "Puan"), ("Standings", "Puan durumu"), ("Results", "Sonuçlar"), ("Classification", "Sonuç sıralaması"),
+    ("Drivers' Championship", "Pilotlar Şampiyonası"), ("Constructors' Championship", "Takımlar Şampiyonası"),
+    ("Teammate", "Takım arkadaşı"), ("Rival", "Rakip"), ("Safety Rating", "Güvenlik puanı"),
+    ("Racecraft", "Yarış ustalığı"), ("Consistency", "İstikrar"), ("Track Competence", "Pist yetkinliği"),
+    ("Pace", "Tempo"),
+    # seans ve menüler
+    ("Practice", "Antrenman"), ("Free Practice", "Serbest antrenman"), ("Qualifying", "Sıralama turları"),
+    ("One-Shot Qualifying", "Tek tur sıralama"), ("Short Qualifying", "Kısa sıralama"),
+    ("Sprint Qualifying", "Sprint sıralaması"), ("Sprint Shootout", "Sprint sıralaması"), ("Sprint", "Sprint"),
+    ("Feature Race", "Ana yarış"), ("Endurance", "Dayanıklılık yarışı"), ("Time Trial", "Zamana karşı"),
+    ("Hotlap", "Hızlı tur"), ("Hotstint", "Hızlı stint"), ("Championship", "Şampiyona"), ("Career", "Kariyer"),
+    ("Driver Career", "Pilot kariyeri"), ("My Team", "Takımım"), ("Race Weekend", "Yarış hafta sonu"),
+    ("Weekend", "Yarış hafta sonu"), ("Season", "Sezon"), ("Contract", "Sözleşme"),
+    ("Research and Development", "Ar-Ge"), ("Facilities", "Tesisler"), ("Upgrades", "Geliştirmeler"),
+    ("Restart session", "Seansı yeniden başlat"), ("Restart race", "Yarışı yeniden başlat"),
+    ("Retire", "Yarışı bırak"), ("Go to track", "Piste çık"), ("Drive", "Sür"),
+    ("Assists", "Sürüş yardımları"), ("Driving assists", "Sürüş yardımları"), ("Steering assist", "Direksiyon yardımı"),
+    ("Braking assist", "Fren yardımı"), ("Racing line", "Yarış çizgisi"), ("Automatic gearbox", "Otomatik vites"),
+    ("Manual gearbox", "Manuel vites"), ("Flashback", "Flashback (geri sarma)"),
+    # araç ayarı
+    ("Setup", "Ayar"), ("Setups", "Ayarlar"), ("Car Setup", "Araç ayarı"), ("Dry setup", "Kuru zemin ayarı"),
+    ("Wet setup", "Islak zemin ayarı"), ("Garage", "Garaj"), ("Tyres", "Lastikler"), ("Tires", "Lastikler"),
+    ("Tyre wear", "Lastik aşınması"), ("Tyre temperature", "Lastik sıcaklığı"), ("Tyre pressure", "Lastik basıncı"),
+    ("Tyre pressures", "Lastik basınçları"), ("Soft", "Yumuşak"), ("Medium", "Orta"), ("Hard", "Sert"),
+    ("Softs", "Yumuşak lastikler"), ("Mediums", "Orta lastikler"), ("Hards", "Sert lastikler"),
+    ("Intermediate", "Ara lastik"), ("Intermediates", "Ara lastikler"), ("Wet", "Yağmur lastiği"),
+    ("Full wet", "Yağmur lastiği"), ("Wets", "Yağmur lastikleri"), ("Dry", "Kuru"), ("Brakes", "Frenler"),
+    ("Brake bias", "Fren dengesi"), ("Brake balance", "Fren dengesi"), ("Brake pressure", "Fren basıncı"),
+    ("Brake ducts", "Fren hava kanalları"), ("Traction control", "Çekiş kontrolü"), ("Engine map", "Motor haritası"),
+    ("Engine mode", "Motor modu"), ("Fuel", "Yakıt"), ("Fuel load", "Yakıt yükü"), ("Fuel mix", "Yakıt karışımı"),
+    ("Fuel per lap", "Tur başına yakıt"), ("Strategy", "Strateji"), ("Aerodynamics", "Aerodinamik"),
+    ("Front wing", "Ön kanat"), ("Rear wing", "Arka kanat"), ("Downforce", "Yere basma kuvveti"),
+    ("Suspension", "Süspansiyon"), ("Suspension geometry", "Süspansiyon geometrisi"), ("Ride height", "Yerden yükseklik"),
+    ("Anti-roll bar", "Viraj demiri"), ("Anti-roll bars", "Viraj demirleri"), ("Front anti-roll bar", "Ön viraj demiri"),
+    ("Rear anti-roll bar", "Arka viraj demiri"), ("Camber", "Kamber"), ("Toe", "Toe (rot ayarı)"), ("Caster", "Kaster"),
+    ("Dampers", "Amortisörler"), ("Bump", "Sıkışma (bump)"), ("Rebound", "Geri dönüş (rebound)"),
+    ("Bump stop", "Süspansiyon takozu"), ("Bump stops", "Süspansiyon takozları"), ("Springs", "Yaylar"),
+    ("Wheel rate", "Tekerlek yay sertliği"), ("Differential", "Diferansiyel"), ("Preload", "Ön yük"),
+    ("Mechanical grip", "Mekanik yol tutuş"), ("Electronics", "Elektronik"), ("Transmission", "Şanzıman"),
+    ("Gearbox", "Vites kutusu"), ("Damage", "Hasar"), ("Front wing damage", "Ön kanat hasarı"),
+    ("Engine failure", "Motor arızası"), ("Brake failure", "Fren arızası"), ("Weather", "Hava durumu"),
+    ("Track temperature", "Pist sıcaklığı"), ("Air temperature", "Hava sıcaklığı"), ("Track grip", "Pist tutuşu"),
+    ("Ignition", "Kontak"), ("Starter", "Marş"), ("Headlights", "Farlar"), ("Wipers", "Silecekler"),
+    ("Rain lights", "Yağmur lambası"), ("Indicators", "Sinyaller"),
+] + [(f"Practice {n}", f"{n}. antrenman") for n in range(1, 4)] \
+  + [(f"Free Practice {n}", f"{n}. serbest antrenman") for n in range(1, 4)] \
+  + [(f"Qualifying {n}", f"{n}. sıralama turu") for n in range(1, 4)] \
+  + [(b.format(n=n), f"{n}. sıradasın.") for n in range(1, 23)
+     for b in ("You're P{n}", "You are P{n}", "We're P{n}", "Currently P{n}")] \
+  + [(b.format(n=n), f"{n} tur kaldı.") for n in range(2, 80)
+     for b in ("{n} laps to go", "{n} laps remaining", "{n} laps left")] \
+  + [(f"Box in {n} laps", f"{n} tur sonra pite gir.") for n in range(2, 10)]
+
+# =====================================================================================
+# DÖVÜŞ (Mortal Kombat)
+# =====================================================================================
+SIRA = ["Birinci", "İkinci", "Üçüncü", "Dördüncü", "Beşinci"]
+DOVUS_PRE = []
+DOVUS_POST = []
+
+DOVUS_HITAP = {
+    "mortal": "ölümlü", "champion": "şampiyon", "warrior": "savaşçı", "fool": "aptal",
+    "my lord": "lordum", "my queen": "kraliçem", "emperor": "imparatorum", "my emperor": "imparatorum",
+}
+
+# bitiriş ve hareket adları oyuncuların bildiği gibi İngilizce kalır
+DOVUS_KALIP = [
+    ("Fight", "Dövüş!"), ("Finish him", "Bitir onu!"), ("Finish her", "Bitir onu!"), ("Finish them", "Bitir onları!"),
+    ("Flawless Victory", "Kusursuz Zafer!"), ("Flawless", "Kusursuz!"), ("Final Round", "Son Raunt"),
+    ("Last Round", "Son Raunt"), ("Fatality", "Fatality!"), ("Brutality", "Brutality!"), ("Animality", "Animality!"),
+    ("Babality", "Babality!"), ("Friendship", "Friendship!"), ("Mercy", "Mercy!"), ("Faction Kill", "Faction Kill!"),
+    ("Fatal Blow", "Fatal Blow!"), ("Krushing Blow", "Krushing Blow!"), ("Flawless Block", "Flawless Block!"),
+    ("X-Ray", "X-Ray!"), ("Excellent", "Mükemmel!"), ("Outstanding", "Olağanüstü!"), ("Superb", "Harika!"),
+    ("Well done", "Aferin!"), ("Impressive", "Etkileyici!"), ("Perfect", "Kusursuz!"),
+    ("Test Your Might", "Gücünü Sına!"), ("Test Your Luck", "Şansını Dene!"), ("Test Your Sight", "Gözünü Sına!"),
+    ("Choose Your Destiny", "Kaderini Seç"), ("Choose Your Fighter", "Dövüşçünü Seç"),
+    ("Select Your Fighter", "Dövüşçünü Seç"), ("Get over here", "Gel buraya!"), ("You Win", "Kazandın!"),
+    ("You Lose", "Kaybettin!"), ("Draw", "Berabere"), ("Double KO", "Çifte nakavt"), ("Time Over", "Süre doldu"),
+    ("Time Up", "Süre doldu"), ("Rematch", "Rövanş"), ("Character Select", "Karakter seçimi"),
+    ("Combo", "Kombo"), ("Breaker", "Breaker (kombo kırma)"), ("Throw", "Fırlatma"), ("Block", "Blok"),
+    ("Variations", "Varyasyonlar"), ("Custom Variations", "Özel varyasyonlar"), ("Kustomize", "Kişiselleştir"),
+    ("Story Mode", "Hikâye modu"), ("Fatality Tutorial", "Fatality eğitimi"), ("Towers of Time", "Zaman Kuleleri"),
+    ("Klassic Towers", "Klasik Kuleler"), ("Living Towers", "Canlı Kuleler"), ("The Krypt", "Krypt (mahzen)"),
+    ("Krypt", "Krypt (mahzen)"), ("Kombat League", "Kombat Ligi"), ("Ranked", "Dereceli"),
+    ("Local Versus", "Yerel karşılaşma"),
+] + [(f"Round {n}", f"{n}. Raunt") for n in range(1, 6)] \
+  + [(f"Round {e}", f"{SIRA[i]} Raunt") for i, e in enumerate(["One", "Two", "Three", "Four", "Five"])]

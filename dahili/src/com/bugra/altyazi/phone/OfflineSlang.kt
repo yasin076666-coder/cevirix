@@ -12,7 +12,8 @@ import java.util.Locale
  * 3) Türkçe sokak ağzı: çeviri çıktısındaki resmî dil (Siz, -misiniz, dostum, Kahretsin...) samimileşir.
  * 4) Hitaplar: "bro, man, dude" cümleden ayrılır, Türkçeye "kanka, lan, abi" olarak geri eklenir.
  * Üsluplar ("styles"): oyuna göre ek kurallar. GTA'da sokak ağzı ("sokak"), Call of Duty ve Battlefield'da
- * askerî telsiz dili ("asker": "Roger" → anlaşıldı, "sir" → komutanım). Üslubun kalıpları genel kalıplardan önce gelir.
+ * askerî telsiz dili ("asker": "Roger" → anlaşıldı, "sir" → komutanım), F1 ve Assetto Corsa'da yarış telsizi ("yaris":
+ * "Box, box" → pite gir), Mortal Kombat'ta spiker sözleri ("dovus"). Üslubun kalıpları genel kalıplardan önce gelir.
  */
 object OfflineSlang {
 
@@ -100,7 +101,7 @@ object OfflineSlang {
         }
     }
 
-    /** Seçili oyunun üslubu (GTA: sokak, CoD/Battlefield: asker); ayarlar henüz okunamıyorsa yok. */
+    /** Seçili oyunun üslubu (GameProfile.style: sokak, asker, yaris, dovus); ayarlar henüz okunamıyorsa yok. */
     private fun style(): Style? {
         val name = runCatching { GameProfile.current.style }.getOrNull() ?: return null
         return styles[name]

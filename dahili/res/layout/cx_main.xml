@@ -453,6 +453,78 @@
                                 android:text="Battlefield" />
 
                             <com.google.android.material.chip.Chip
+                                android:id="@+id/gameAco"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:tag="aco"
+                                android:text="AC Odyssey" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/gameAcv"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:tag="acv"
+                                android:text="AC Valhalla" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/gameAcc"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:tag="acc"
+                                android:text="Assetto Corsa" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/gameCrash"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:tag="crash"
+                                android:text="Crash 4" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/gameF1"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:tag="f1"
+                                android:text="F1 25" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/gameFallGuys"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:tag="fallguys"
+                                android:text="Fall Guys" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/gameFc6"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:tag="fc6"
+                                android:text="Far Cry 6" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/gameMk"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:tag="mk"
+                                android:text="Mortal Kombat" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/gameNte"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:tag="nte"
+                                android:text="NTE" />
+
+                            <com.google.android.material.chip.Chip
                                 android:id="@+id/gameOther"
                                 style="@style/Widget.Material3.Chip.Filter"
                                 android:layout_width="wrap_content"

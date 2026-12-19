@@ -883,7 +883,7 @@ def ana():
             duz += 1
     sayac["düzeltme"] = duz
 
-    # --- üsluplar: sokak (GTA), asker (CoD, Battlefield)
+    # --- üsluplar: sokak (GTA), asker (CoD, Battlefield), yaris (F1, ACC), dovus (Mortal Kombat)
     def kurallar(liste):  # aynı kalıp iki kez gelirse ilki kalır
         gor, out = set(), []
         for a, b in liste:
@@ -907,6 +907,10 @@ def ana():
                   "vocatives": uslup.SOKAK_HITAP, "phrases": kaliplar(uslup.SOKAK_KALIP)},
         "asker": {"pre": kurallar(uslup.ASKER_PRE), "post": kurallar(uslup.ASKER_POST),
                   "vocatives": uslup.ASKER_HITAP, "phrases": kaliplar(uslup.ASKER_KALIP + rutbe)},
+        "yaris": {"pre": kurallar(uslup.YARIS_PRE), "post": kurallar(uslup.YARIS_POST),
+                  "vocatives": uslup.YARIS_HITAP, "phrases": kaliplar(uslup.YARIS_KALIP)},
+        "dovus": {"pre": kurallar(uslup.DOVUS_PRE), "post": kurallar(uslup.DOVUS_POST),
+                  "vocatives": uslup.DOVUS_HITAP, "phrases": kaliplar(uslup.DOVUS_KALIP)},
     }
     # sokak ağzına özgü Türkçe kurallar artık yalnız "sokak" üslubunda (diğer oyunlar düz Türkçe)
     tasinan = {a for a, _ in uslup.SOKAK_POST}
